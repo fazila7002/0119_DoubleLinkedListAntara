@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ninetofine Studio Homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1F3B2E}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+:focus-visible{outline:2px solid #F2E4D1;outline-offset:3px}
+@keyframes nf-fall{0%{transform:translate3d(0,-10vh,0)}100%{transform:translate3d(var(--dx,20px),120vh,0)}}
+@keyframes nf-tw{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes nf-vout{0%{transform:none}14%{transform:translateY(8%) scaleY(.68) scaleX(1.22)}32%{transform:translateY(-40%) rotate(-12deg) scaleY(1.12)}100%{transform:translate(260%,-420%) rotate(160deg);opacity:0}}
+@keyframes nf-nin{0%{transform:translateY(-420%);opacity:0}42%{transform:translateY(0);opacity:1}52%{transform:scaleY(.66) scaleX(1.22)}68%{transform:translateY(-18%) scaleY(1.08) scaleX(.94)}84%{transform:scaleY(.93) scaleX(1.05)}100%{transform:none;opacity:1}}
+@keyframes nf-float{0%,100%{transform:translateZ(0px)}50%{transform:translateZ(26px)}}
+@keyframes nf-swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes nf-hat{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(-4deg)}}
+.nf-tw{animation:nf-tw 1.6s ease-in-out infinite}
+.nf-vout{animation:nf-vout .8s cubic-bezier(.3,.1,.5,1) forwards}
+.nf-nin{animation:nf-nin .95s cubic-bezier(.2,.8,.3,1) forwards}
+.nf-float{animation:nf-float 4.2s ease-in-out infinite}
+.nf-swing{animation:nf-swing 3s ease-in-out infinite;transform-origin:50% 0}
+.nf-hat{animation:nf-hat 3.4s ease-in-out infinite;transform-origin:30% 90%}
+.nf-btn{transition:transform .2s,background .2s,color .2s}
+.nf-btn:hover{transform:translateY(-2px)}
+.nf-scene-box{width:540px;height:540px}
+.nf-scene-scale{transform-origin:top left}
+@media (max-width:640px){.nf-scene-box{width:324px;height:324px}.nf-scene-scale{transform:scale(.6)}}
+@media (prefers-reduced-motion: reduce){.nf-tw,.nf-float,.nf-snow,.nf-swing,.nf-hat{animation:none !important}.nf-vout{animation:none;opacity:0}.nf-nin{animation:none;opacity:1}*{transition:none !important}}
+</style>
+</helmet>
+
+<div id="top" style="font-family:'Jost',sans-serif; color:#F2E4D1; background:#1F3B2E">
+
+  <!-- ===== INTRO 1: the Nine Cells logo builds, then we zoom through one cell ===== -->
+  <sc-if value="{{ intro.show }}" hint-placeholder-val="{{ false }}">
+    <div aria-hidden="true" style="position:fixed; inset:0; z-index:102; background:#1F3B2E; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:40px; overflow:hidden; opacity:{{ intro.op }}; transition:opacity .45s ease">
+      <div style="position:relative; width:220px; height:220px; transform:{{ intro.tf }}; transform-origin:22% 22%; transition:transform 1.35s cubic-bezier(.75,0,.25,1)">
+        <sc-for list="{{ intro.cells }}" as="c" hint-placeholder-count="9">
+          <span style="position:absolute; left:{{ c.x }}%; top:{{ c.y }}%; width:{{ c.s }}%; height:{{ c.s }}%; background:{{ c.bg }}; border-radius:{{ c.r }}; transform:scale({{ c.k }}); opacity:{{ c.o }}; transition:transform .55s cubic-bezier(.3,1.6,.5,1) {{ c.d }}ms, opacity .3s ease {{ c.d }}ms">
+            <span style="position:absolute; inset:14%; background:#1F3B2E; opacity:{{ c.inner }}; transition:opacity .5s ease"></span>
+          </span>
+        </sc-for>
+      </div>
+      <img src="/_blob/21201bba970ff5eecdcd8a101663a133" alt="" style="width:min(300px,64vw); height:auto; opacity:{{ intro.wordOp }}; transform:translateY({{ intro.wordY }}px); transition:opacity .5s ease, transform .6s ease">
+    </div>
+  </sc-if>
+
+  <!-- ===== INTRO 2: inside the cell, the tree builds square by square ===== -->
+  <sc-if value="{{ loader.show }}" hint-placeholder-val="{{ false }}">
+    <div role="status" aria-label="Loading Ninetofine Studio" style="position:fixed; inset:0; z-index:100; background:#1F3B2E; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; padding:20px; opacity:{{ loader.op }}; transition:opacity .7s ease">
+      <div style="position:relative; width:min(250px,48vw); aspect-ratio:15 / 17">
+        <sc-for list="{{ loader.sq }}" as="d" hint-placeholder-count="88">
+          <span class="{{ d.cls }}" style="position:absolute; left:{{ d.x }}%; top:{{ d.y }}%; width:5.6%; height:4.9%; border-radius:2px; background:{{ d.c }}; transform:scale({{ d.k }}); opacity:{{ d.k }}; transition:transform .35s cubic-bezier(.3,1.7,.5,1) {{ d.d }}ms, opacity .15s ease {{ d.d }}ms"></span>
+        </sc-for>
+      </div>
+      <div style="width:min(250px,48vw); height:3px; background:#2E4E3F; border-radius:3px; overflow:hidden">
+        <div style="height:100%; width:{{ loader.bar }}; background:#D9B99A; transition:width 4.4s linear"></div>
+      </div>
+      <div aria-hidden="true" style="display:flex; align-items:center; gap:18px; opacity:{{ loader.lockOp }}; transform:translateY({{ loader.lockY }}px); transition:opacity .6s ease, transform .6s ease">
+        <svg viewBox="10 10 80 80" style="width:calc(min(460px,64vw) * .2); height:auto; flex:none" fill="#F2E4D1"><rect x="10" y="10" width="24" height="24"/><rect x="38" y="10" width="24" height="24"/><rect x="66" y="10" width="24" height="24"/><rect x="10" y="38" width="24" height="24"/><rect x="38" y="38" width="24" height="24"/><rect x="74" y="46" width="8" height="8" fill="#B54452"/><rect x="10" y="66" width="24" height="24"/><rect x="46" y="74" width="8" height="8" fill="#D08A5E"/><rect x="74" y="74" width="8" height="8" fill="#B54452"/></svg>
+        <div style="position:relative; width:min(460px,64vw); aspect-ratio:2130 / 530">
+          <img src="/_blob/21201bba970ff5eecdcd8a101663a133" alt="" style="position:absolute; inset:0; width:100%; height:100%">
+          <span style="position:absolute; left:77.9%; width:11.8%; top:0; height:63%; background:#1F3B2E"></span>
+          <svg class="{{ loader.vCls }}" viewBox="0 0 111 145" preserveAspectRatio="none" style="position:absolute; left:78.2%; width:11.1%; top:3.8%; height:58.1%; overflow:visible; transform-origin:50% 100%"><polygon points="0,0 20,0 55.5,112 91,0 111,0 65,145 46,145" fill="#F2E4D1"/></svg>
+          <span class="{{ loader.nCls }}" style="position:absolute; left:78.2%; width:11.1%; top:3.8%; height:58.1%; opacity:{{ loader.nOp }}; transform-origin:50% 100%; background-image:url(/_blob/21201bba970ff5eecdcd8a101663a133); background-size:900.9% 172.1%; background-position:87.96% 9.07%; background-repeat:no-repeat"></span>
+        </div>
+      </div>
+      <p style="margin:0; font-size:15px; letter-spacing:.32em; color:#D9B99A; opacity:{{ loader.capOp }}; transition:opacity .6s ease">{{ loader.cap }}</p>
+    </div>
+  </sc-if>
+  <sc-if value="{{ skipShow }}" hint-placeholder-val="{{ false }}">
+    <button type="button" onClick="{{ skip }}" style="position:fixed; right:20px; bottom:20px; z-index:103; cursor:pointer; border:1px solid #5B7768; background:#1F3B2E; color:#F2E4D1; border-radius:999px; padding:9px 18px; font-size:14px">Skip intro</button>
+  </sc-if>
+
+  <!-- ===== SALE RIBBON ===== -->
+  <sc-if value="{{ xmas }}" hint-placeholder-val="{{ true }}">
+    <a href="#pricing" style="display:block; background:#7A1F2B; color:#F2E4D1; text-align:center; font-size:15px; font-weight:500; letter-spacing:.04em; padding:10px 16px">{{ ribbon }}</a>
+  </sc-if>
+
+  <!-- ===== HERO ===== -->
+  <section style="position:relative; overflow:hidden; background:#1F3B2E">
+    <sc-if value="{{ xmas }}" hint-placeholder-val="{{ true }}">
+      <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none">
+        <sc-for list="{{ snow }}" as="s" hint-placeholder-count="40">
+          <span class="nf-snow" style="position:absolute; top:0; left:{{ s.l }}%; width:{{ s.z }}px; height:{{ s.z }}px; border-radius:50%; background:#F2E4D1; opacity:{{ s.o }}; --dx:{{ s.dx }}px; animation:nf-fall {{ s.dur }}s linear {{ s.delay }}s infinite"></span>
+        </sc-for>
+      </div>
+    </sc-if>
+    <header style="position:relative; max-width:1344px; margin:0 auto; padding:22px 48px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px">
+      <a href="#top" aria-label="Ninetofine Studio, home" style="display:flex; align-items:center; gap:12px">
+        <svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" fill="#F2E4D1"><rect x="10" y="10" width="24" height="24"/><rect x="38" y="10" width="24" height="24"/><rect x="66" y="10" width="24" height="24"/><rect x="10" y="38" width="24" height="24"/><rect x="38" y="38" width="24" height="24"/><rect x="74" y="46" width="8" height="8"/><rect x="10" y="66" width="24" height="24"/><rect x="46" y="74" width="8" height="8"/><rect x="74" y="74" width="8" height="8"/></svg>
+        <sc-if value="{{ notXmas }}" hint-placeholder-val="{{ false }}"><img src="/_blob/21201bba970ff5eecdcd8a101663a133" alt="" style="height:30px; width:auto"></sc-if>
+      </a>
+      <nav aria-label="Main" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 30px; font-size:15px">
+        <a href="#work" style="color:#E4D3BD">Demos</a>
+        <a href="#pricing" style="color:#E4D3BD">Pricing</a>
+        <a href="#why" style="color:#E4D3BD">Why us</a>
+        <a class="nf-btn" href="#contact" style="display:inline-block; padding:11px 22px; border-radius:999px; background:#F2E4D1; color:#1F3B2E; font-weight:500">Start a project</a>
+      </nav>
+    </header>
+
+    <!-- Doodle: the real Ninetofine wordmark, extruded in 3D, wrapped in fairy lights -->
+    <sc-if value="{{ xmas }}" hint-placeholder-val="{{ true }}">
+      <div style="position:relative; max-width:1344px; margin:0 auto; padding:40px 48px 10px 48px; display:flex; flex-direction:column; align-items:center">
+        <p style="margin:0 0 34px 0; font-size:14px; letter-spacing:.3em; color:#D9B99A">MERRY CHRISTMAS FROM</p>
+        <h1 onMouseMove="{{ onWTilt }}" onMouseLeave="{{ onWReset }}" style="margin:0; width:100%; max-width:1080px; perspective:1400px; padding:10px 0 26px 0">
+          <span style="position:relative; display:block; width:100%; aspect-ratio:2130 / 530; transform-style:preserve-3d; transform:rotateX({{ wrx }}deg) rotateY({{ wry }}deg); transition:transform .6s cubic-bezier(.2,.7,.2,1)">
+            <sc-for list="{{ extr }}" as="e" hint-placeholder-count="28">
+              <img src="{{ e.src }}" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; transform:translateZ({{ e.z }}px)">
+            </sc-for>
+            <img src="/_blob/21201bba970ff5eecdcd8a101663a133" alt="Ninetofine Studio" style="position:absolute; inset:0; width:100%; height:100%; transform:translateZ(0px)">
+            <svg aria-hidden="true" viewBox="0 0 2130 530" style="position:absolute; inset:0; width:100%; height:100%; overflow:visible; transform:translateZ(14px)">
+              <defs><filter id="nf-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+              <path d="{{ lights.wire }}" fill="none" stroke="#143024" stroke-width="6" stroke-linecap="round"/>
+              <sc-for list="{{ lights.bulbs }}" as="b" hint-placeholder-count="36">
+                <g transform="translate({{ b.x }} {{ b.y }}) rotate({{ b.a }})">
+                  <circle class="nf-tw" cx="0" cy="30" r="34" fill="{{ b.c }}" filter="url(#nf-glow)" style="animation-delay:{{ b.d }}ms; animation-duration:{{ b.dur }}ms"/>
+                  <rect x="-8" y="0" width="16" height="14" rx="3" fill="#143024"/>
+                  <ellipse cx="0" cy="30" rx="12" ry="18" fill="{{ b.c }}"/>
+                  <ellipse cx="-4" cy="24" rx="3.5" ry="6" fill="#FFFFFF" opacity=".55"/>
+                </g>
+              </sc-for>
+              <sc-for list="{{ lights.spark }}" as="k" hint-placeholder-count="10">
+                <path class="nf-tw" transform="translate({{ k.x }} {{ k.y }}) scale({{ k.s }})" d="M0 -20 L4 -4 L20 0 L4 4 L0 20 L-4 4 L-20 0 L-4 -4 Z" fill="#F7EBDC" style="animation-delay:{{ k.d }}ms"/>
+              </sc-for>
+            </svg>
+            <svg class="nf-hat" aria-hidden="true" viewBox="0 0 120 100" style="position:absolute; left:-2.6%; top:-21%; width:14.5%; overflow:visible; transform:translateZ(6px)"><path d="M8 78 C 20 40, 52 8, 92 16 C 104 18, 110 34, 104 48 C 90 36, 70 40, 58 56 C 50 66, 44 74, 40 80 Z" fill="#7A1F2B"/><path d="M30 46 C 46 24, 70 16, 90 20" stroke="#5E1721" stroke-width="3" fill="none" opacity=".5"/><rect x="2" y="72" width="70" height="20" rx="10" fill="#FBF6EE"/><circle cx="104" cy="50" r="11" fill="#FBF6EE"/></svg>
+          </span>
+        </h1>
+      </div>
+    </sc-if>
+
+    <!-- Hero row: message + the 3D logo, each glass cell holds a live demo -->
+    <div id="work" style="position:relative; max-width:1344px; margin:0 auto; padding:{{ heroPad }}; display:flex; flex-wrap:wrap; align-items:center; gap:40px 64px">
+      <div style="flex:1 1 420px; min-width:0">
+        <sc-if value="{{ notXmas }}" hint-placeholder-val="{{ false }}"><h1 style="margin:0 0 22px 0; font-weight:500; font-size:clamp(46px,6vw,86px); line-height:.98; letter-spacing:-.02em">Business tools that work like they care.</h1></sc-if>
+        <p style="margin:0; max-width:520px; font-size:clamp(19px,1.6vw,22px); line-height:1.5; color:#E4D3BD">{{ heroLine }}</p>
+        <div style="margin-top:28px; display:flex; flex-wrap:wrap; gap:12px">
+          <a class="nf-btn" href="#pricing" style="display:inline-block; padding:15px 28px; border-radius:999px; background:#7A1F2B; color:#F2E4D1; font-weight:500; font-size:16px">{{ heroCta }}</a>
+          <a class="nf-btn" href="#contact" style="display:inline-block; padding:14px 27px; border-radius:999px; border:1.5px solid #D9B99A; color:#F2E4D1; font-weight:500; font-size:16px">Start a project</a>
+        </div>
+        <p style="margin:34px 0 10px 0; font-size:13px; letter-spacing:.2em; color:#D9B99A">TRY A DEMO</p>
+        <div style="display:flex; flex-direction:column; max-width:470px">
+          <sc-for list="{{ demoList }}" as="d" hint-placeholder-count="6">
+            <button type="button" onClick="{{ d.open }}" style="display:grid; grid-template-columns:40px minmax(0,1fr) auto; gap:12px; align-items:center; text-align:left; border:0; border-bottom:1px solid #3D5A4B; background:transparent; color:#F2E4D1; padding:11px 0; cursor:pointer; font-size:16px">
+              <span style="font-size:13px; color:#D9B99A">{{ d.num }}</span><span><b style="font-weight:500">{{ d.name }}</b><span style="display:block; font-size:13.5px; color:#C9B9A4">{{ d.kind }}</span></span><span aria-hidden="true" style="color:#D9B99A">→</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex:0 0 auto; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:14px">
+        <div class="nf-scene-box" onMouseMove="{{ onTilt }}" onMouseLeave="{{ onTiltReset }}">
+          <div class="nf-scene-scale" style="position:relative; width:540px; height:540px; perspective:1600px">
+            <div style="position:absolute; width:464px; height:464px; margin:38px; transform-style:preserve-3d; transform:rotateX({{ rx }}deg) rotateY({{ ry }}deg); transition:transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1)">
+              <sc-for list="{{ bigCells }}" as="c" hint-placeholder-count="6">
+                <button type="button" onClick="{{ c.open }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" aria-label="{{ c.aria }}" style="position:absolute; display:block; left:{{ c.x }}px; top:{{ c.y }}px; width:140px; height:140px; padding:0; border:0; background:transparent; cursor:pointer; transform-style:preserve-3d; transform:translateZ({{ c.z }}px); transition:transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1)">
+                  <span style="position:absolute; inset:0; box-sizing:border-box; background:{{ c.backBg }}; border:1px solid rgba(242,228,209,.3)"></span>
+                  <span style="position:absolute; left:0; top:0; width:140px; height:90px; box-sizing:border-box; transform-origin:top; transform:rotateX(90deg); background:{{ c.topBg }}; border:1.5px solid rgba(242,228,209,.7)"></span>
+                  <span style="position:absolute; left:0; top:140px; width:140px; height:90px; box-sizing:border-box; transform-origin:top; transform:rotateX(90deg); background:rgba(242,228,209,.08); border:1px solid rgba(242,228,209,.4)"></span>
+                  <span style="position:absolute; left:0; top:0; width:90px; height:140px; box-sizing:border-box; transform-origin:left; transform:rotateY(-90deg); background:{{ c.sideL }}; border:1.5px solid rgba(242,228,209,.7)"></span>
+                  <span style="position:absolute; left:140px; top:0; width:90px; height:140px; box-sizing:border-box; transform-origin:left; transform:rotateY(-90deg); background:{{ c.sideR }}; border:1.5px solid rgba(242,228,209,.7)"></span>
+                  <span style="position:absolute; left:16px; top:12px; width:108px; height:108px; transform:translateZ(45px); background:{{ c.core }}; box-shadow:0 10px 24px rgba(24,49,38,.45); display:flex; align-items:center; justify-content:center; color:#F2E4D1; font-size:54px; font-weight:400">{{ c.coreTxt }}</span>
+                  <span style="position:absolute; left:0; top:0; width:140px; height:140px; box-sizing:border-box; transform:translateZ(90px); background:{{ c.glass }}; border:1.5px solid rgba(242,228,209,.85); display:flex; flex-direction:column; justify-content:flex-end; text-align:left">
+                    <span style="display:flex; align-items:baseline; gap:7px; background:{{ c.tagBg }}; color:{{ c.tagInk }}; padding:7px 9px"><b style="font-size:11px; font-weight:600; letter-spacing:.12em">{{ c.num }}</b><span style="font-size:13.5px; font-weight:500; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ c.label }}</span></span>
+                  </span>
+                </button>
+              </sc-for>
+              <sc-for list="{{ smallCells }}" as="g" hint-placeholder-count="3">
+                <a href="{{ g.href }}" aria-label="{{ g.aria }}" style="position:absolute; display:block; left:{{ g.x }}px; top:{{ g.y }}px; width:47px; height:47px; transform-style:preserve-3d">
+                  <span class="nf-float" style="position:absolute; inset:0; transform-style:preserve-3d; animation-delay:{{ g.delay }}">
+                    <sc-if value="{{ g.cube }}" hint-placeholder-val="{{ false }}">
+                      <span style="position:absolute; left:0; top:0; width:47px; height:20px; transform-origin:top; transform:rotateX(90deg); background:#FBF3E8"></span>
+                      <span style="position:absolute; left:0; top:0; width:20px; height:47px; transform-origin:left; transform:rotateY(-90deg); background:#D9C3A8"></span>
+                      <span style="position:absolute; left:47px; top:0; width:20px; height:47px; transform-origin:left; transform:rotateY(-90deg); background:#B8957A"></span>
+                      <span style="position:absolute; left:0; top:0; width:47px; height:47px; transform:translateZ(20px); background:#F2E4D1; color:#1F3B2E; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:600">{{ g.glyph }}</span>
+                    </sc-if>
+                    <sc-if value="{{ g.ball }}" hint-placeholder-val="{{ true }}">
+                      <span style="position:absolute; left:0; top:0; width:47px; height:47px; transform:translateZ(40px); display:flex; flex-direction:column; align-items:center">
+                        <span style="width:14px; height:9px; background:#D9B99A; border-radius:3px 3px 0 0"></span>
+                        <span style="width:47px; height:47px; margin-top:-2px; border-radius:50%; background:{{ g.ballBg }}; color:#F2E4D1; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:600; box-shadow:inset -6px -8px 0 rgba(31,59,46,.25)">{{ g.glyph }}</span>
+                      </span>
+                    </sc-if>
+                  </span>
+                </a>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <p style="margin:0; font-size:13px; color:#C9B9A4">Move your cursor to turn it. Tap a cell to open a demo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section id="pricing" style="background:#F2E4D1; color:#1F3B2E; overflow:hidden">
+    <sc-if value="{{ timer.on }}" hint-placeholder-val="{{ true }}">
+      <div role="timer" aria-label="{{ timer.aria }}" style="position:relative; padding:46px 0 30px 0">
+        <div aria-hidden="true" style="position:absolute; left:-6%; right:-6%; top:50%; height:70%; background:#8B4E2F; transform:translateY(-46%) rotate(1.8deg)"></div>
+        <div style="position:relative; margin:0 -6%; padding:22px 6%; background:#7A1F2B; color:#F2E4D1; transform:rotate(-1.4deg); box-shadow:0 14px 30px rgba(31,59,46,.25)">
+          <div aria-hidden="true" style="position:absolute; left:0; right:0; top:8px; border-top:2px dashed rgba(242,228,209,.45)"></div>
+          <div aria-hidden="true" style="position:absolute; left:0; right:0; bottom:8px; border-top:2px dashed rgba(242,228,209,.45)"></div>
+          <div style="max-width:1344px; margin:0 auto; padding:0 48px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px 40px">
+            <span style="font-size:17px; font-weight:600; letter-spacing:.18em; color:#F2D7B0">{{ timer.label }}</span>
+            <span style="display:flex; align-items:baseline; gap:10px 18px; flex-wrap:wrap; justify-content:center">
+              <sc-for list="{{ timer.units }}" as="u" hint-placeholder-count="4">
+                <span style="display:flex; align-items:baseline; gap:7px"><b style="font-size:clamp(44px,5vw,68px); font-weight:600; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums">{{ u.v }}</b><span style="font-size:14px; font-weight:500; letter-spacing:.14em; opacity:.85">{{ u.l }}</span></span>
+              </sc-for>
+            </span>
+            <span style="font-size:17px; font-weight:500">Save up to 35% · ends December 25</span>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <div style="max-width:1344px; margin:0 auto; padding:{{ pricePad }}">
+      <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:32px 48px">
+        <div style="flex:1 1 420px; min-width:0">
+          <sc-if value="{{ timer.on }}" hint-placeholder-val="{{ true }}"><span style="display:inline-block; background:#7A1F2B; color:#F2E4D1; border-radius:999px; padding:6px 14px; font-size:14px; font-weight:500; margin-bottom:18px">Christmas discount · until December 25</span></sc-if>
+          <h2 style="margin:0; font-weight:500; font-size:clamp(38px,4.6vw,64px); line-height:1; letter-spacing:-.02em">Custom builds, clear prices.</h2>
+          <p style="margin:16px 0 0 0; max-width:560px; font-size:18px; line-height:1.5; color:#4C5E55">Every project is designed and built for your business. Prices are starting points, confirmed in writing before we begin.</p>
+        </div>
+        <sc-if value="{{ timer.ended }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#FBF3E8; border:1.5px solid #DCC8AE; border-radius:20px; padding:18px 22px; font-size:16px">Christmas prices have ended. Regular prices apply.</div>
+        </sc-if>
+      </div>
+      <div style="margin-top:48px; display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:20px">
+        <sc-for list="{{ prices }}" as="p" hint-placeholder-count="3">
+          <article style="position:relative; display:flex; flex-direction:column; gap:18px; border-radius:24px; padding:30px; background:{{ p.bg }}; color:{{ p.fg }}; border:1.5px solid {{ p.bd }}">
+            <sc-if value="{{ p.best }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; top:-14px; left:30px; background:#8B4E2F; color:#F2E4D1; border-radius:999px; padding:4px 12px; font-size:13px; font-weight:600">Best value</span></sc-if>
+            <div><h3 style="margin:0; font-weight:500; font-size:28px">{{ p.name }}</h3><p style="margin:8px 0 0 0; font-size:15.5px; line-height:1.5; opacity:.85">{{ p.desc }}</p></div>
+            <div style="display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap">
+              <span style="font-size:13px; opacity:.75; width:100%">Starting from</span>
+              <b style="font-weight:600; font-size:52px; line-height:1; letter-spacing:-.02em">{{ p.now }}</b>
+              <sc-if value="{{ p.sale }}" hint-placeholder-val="{{ true }}"><span style="font-size:20px; text-decoration:line-through; opacity:.6; padding-bottom:6px">{{ p.was }}</span><span style="background:#7A1F2B; color:#F2E4D1; border-radius:999px; padding:3px 10px; font-size:13px; font-weight:600; margin-bottom:8px">Save {{ p.save }}</span></sc-if>
+            </div>
+            <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; font-size:15.5px">
+              <sc-for list="{{ p.inc }}" as="i" hint-placeholder-count="4"><li style="display:flex; gap:10px; align-items:flex-start"><span aria-hidden="true" style="flex:none; width:10px; height:10px; margin-top:7px; background:{{ p.dot }}"></span>{{ i.t }}</li></sc-for>
+            </ul>
+            <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border-top:1px solid {{ p.bd }}; padding-top:16px">
+              <span style="font-size:14px; opacity:.8">{{ p.time }}</span>
+              <a class="nf-btn" href="#contact" style="display:inline-block; padding:11px 20px; border-radius:999px; background:{{ p.cta }}; color:#F2E4D1; font-weight:500; font-size:15px">Get this price</a>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+      <p style="margin:22px 0 0 0; font-size:14px; color:#4C5E55">{{ priceNote }}</p>
+    </div>
+  </section>
+
+  <!-- ===== WHY US ===== -->
+  <section id="why" style="background:#F2E4D1; color:#1F3B2E">
+    <div style="max-width:1344px; margin:0 auto; padding:0 48px 100px 48px">
+      <h2 style="margin:0; max-width:820px; font-weight:500; font-size:clamp(38px,4.6vw,64px); line-height:1; letter-spacing:-.02em">Built to make your day easier. And your customers' too.</h2>
+      <div style="margin-top:44px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px">
+        <sc-for list="{{ mission }}" as="m" hint-placeholder-count="3">
+          <article style="border-radius:24px; overflow:hidden; background:{{ m.bg }}; color:#F2E4D1; display:flex; flex-direction:column">
+            <img src="{{ m.img }}" alt="{{ m.alt }}" style="display:block; width:100%; aspect-ratio:4 / 3; object-fit:cover">
+            <div style="padding:24px 28px 30px 28px; display:flex; flex-direction:column; gap:10px">
+              <span style="font-size:14px; letter-spacing:.14em; opacity:.75">{{ m.num }}</span>
+              <h3 style="margin:0; font-weight:500; font-size:30px; line-height:1.05">{{ m.title }}</h3>
+              <p style="margin:0; font-size:16px; line-height:1.55; opacity:.9">{{ m.back }}</p>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" style="background:#1F3B2E; color:#F2E4D1">
+    <div style="max-width:1344px; margin:0 auto; padding:100px 48px; display:flex; flex-wrap:wrap; gap:48px 80px">
+      <div style="flex:1 1 420px; min-width:0">
+        <h2 style="margin:0; font-weight:500; font-size:clamp(44px,6vw,88px); line-height:.98; letter-spacing:-.02em">Got a problem? Let's fix it.</h2>
+        <p style="margin:24px 0 0 0; max-width:460px; font-size:18px; line-height:1.55; color:#E4D3BD">Tell us what slows your business down. We'll reply with a plan and a fixed price.</p>
+        <p style="margin:20px 0 0 0; font-size:17px; font-weight:500">[YOUR EMAIL]</p>
+      </div>
+      <form style="flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:26px">
+        <div><label for="f-name" style="display:block; font-size:13px; letter-spacing:.14em; color:#D9B99A">NAME</label><input id="f-name" type="text" placeholder="Your name" style="display:block; width:100%; box-sizing:border-box; margin-top:8px; padding:12px 0; font-family:inherit; font-size:20px; color:#F2E4D1; background:transparent; border:0; border-bottom:1px solid #5B7768; border-radius:0"></div>
+        <div><label for="f-email" style="display:block; font-size:13px; letter-spacing:.14em; color:#D9B99A">EMAIL</label><input id="f-email" type="email" placeholder="you@business.com" style="display:block; width:100%; box-sizing:border-box; margin-top:8px; padding:12px 0; font-family:inherit; font-size:20px; color:#F2E4D1; background:transparent; border:0; border-bottom:1px solid #5B7768; border-radius:0"></div>
+        <div><label for="f-need" style="display:block; font-size:13px; letter-spacing:.14em; color:#D9B99A">WHAT DO YOU NEED?</label><textarea id="f-need" rows="3" placeholder="A booking system for my salon" style="display:block; width:100%; box-sizing:border-box; margin-top:8px; padding:12px 0; font-family:inherit; font-size:20px; color:#F2E4D1; background:transparent; border:0; border-bottom:1px solid #5B7768; border-radius:0; resize:none"></textarea></div>
+        <div><button class="nf-btn" type="button" style="cursor:pointer; min-height:54px; padding:15px 34px; font-size:16px; font-weight:500; border-radius:999px; background:#7A1F2B; color:#F2E4D1; border:0">Send</button></div>
+      </form>
+    </div>
+  </section>
+
+  <footer style="background:#183126; color:#C9B9A4">
+    <div style="max-width:1344px; margin:0 auto; padding:40px 48px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px; font-size:14px">
+      <span style="display:flex; align-items:center; gap:12px"><svg viewBox="10 10 80 80" width="30" height="30" aria-hidden="true" fill="#F2E4D1"><rect x="10" y="10" width="24" height="24"/><rect x="38" y="10" width="24" height="24"/><rect x="66" y="10" width="24" height="24"/><rect x="10" y="38" width="24" height="24"/><rect x="38" y="38" width="24" height="24"/><rect x="74" y="46" width="8" height="8"/><rect x="10" y="66" width="24" height="24"/><rect x="46" y="74" width="8" height="8"/><rect x="74" y="74" width="8" height="8"/></svg><img src="/_blob/21201bba970ff5eecdcd8a101663a133" alt="Ninetofine Studio" style="height:30px; width:auto"></span>
+      <span>© 2026 Ninetofine Studio</span>
+      <button type="button" onClick="{{ replay }}" style="cursor:pointer; border:1px solid #5B7768; background:transparent; color:#F2E4D1; border-radius:999px; padding:8px 16px; font-size:14px">Replay intro</button>
+    </div>
+  </footer>
+
+  <!-- ===== DEMO POPUP ===== -->
+  <sc-if value="{{ modal.open }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed; inset:0; z-index:90; background:rgba(24,49,38,.72); display:flex; align-items:center; justify-content:center; padding:20px">
+      <div role="dialog" aria-modal="true" aria-label="{{ modal.name }}" style="width:min(560px,100%); background:#F2E4D1; color:#1F3B2E; border-radius:26px; overflow:hidden; display:flex; flex-direction:column">
+        <sc-if value="{{ modal.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ modal.img }}" alt="" style="display:block; width:100%; height:200px; object-fit:cover; object-position:top"></sc-if>
+        <div style="padding:26px 30px 30px 30px; display:flex; flex-direction:column; gap:16px">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px">
+            <span style="display:inline-block; background:{{ modal.tagBg }}; color:#F2E4D1; border-radius:999px; padding:5px 12px; font-size:13px; font-weight:500">{{ modal.tag }}</span>
+            <button type="button" onClick="{{ closeModal }}" aria-label="Close" style="cursor:pointer; width:44px; height:44px; border-radius:50%; border:1px solid #D9C3A8; background:#FBF3E8; color:#1F3B2E; font-size:18px">✕</button>
+          </div>
+          <h3 style="margin:0; font-weight:500; font-size:36px; line-height:1">{{ modal.name }}</h3>
+          <p style="margin:0; font-size:16.5px; line-height:1.55; color:#3D5247">{{ modal.desc }}</p>
+          <ul style="margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px">
+            <sc-for list="{{ modal.feats }}" as="f" hint-placeholder-count="4"><li style="border:1px solid #D9C3A8; border-radius:999px; padding:6px 12px; font-size:14px; background:#FBF3E8">{{ f.t }}</li></sc-for>
+          </ul>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px">
+            <a class="nf-btn" href="{{ modal.href }}" target="_blank" rel="noopener" style="display:inline-block; padding:14px 26px; border-radius:999px; background:#1F3B2E; color:#F2E4D1; font-weight:500">{{ modal.cta }}</a>
+            <a class="nf-btn" href="#pricing" style="display:inline-block; padding:13px 25px; border-radius:999px; border:1.5px solid #1F3B2E; font-weight:500">See prices</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"season":{"editor":"enum","options":["christmas","normal"],"default":"christmas","section":"Event"},"$preview":{"width":1440,"height":4500}}'>
+class Component extends DCLogic {
+  componentDidMount(){ this.playIntro(); this._clock=setInterval(()=>this.setState({now:Date.now()}),1000); }
+  componentWillUnmount(){ (this._t||[]).forEach(clearTimeout); clearInterval(this._clock); }
+  playIntro(){
+    (this._t||[]).forEach(clearTimeout);
+    const reduce=typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const steps=[[100,1],[1500,2],[2900,3],[3400,4],[7400,5],[8300,6],[9000,7],[10000,8],[11300,9],[12000,10]];
+    this.setState({ph:0});
+    this._t=steps.map(([ms,ph],i)=>setTimeout(()=>this.setState({ph}),reduce?i*250:ms));
+  }
+  renderVals(){
+    const st=this.state||{};
+    const season=(this.props.season??'christmas')==='christmas';
+    /* real deadline: end of Christmas Day, in the visitor's own time */
+    const END=new Date(2026,11,25,23,59,59).getTime();
+    const left=Math.max(0,END-(st.now||Date.now()));
+    const xmas=season&&left>0;
+    const p2=n=>String(n).padStart(2,'0');
+    const dd=Math.floor(left/864e5),hh=Math.floor(left/36e5)%24,mm=Math.floor(left/6e4)%60,ss=Math.floor(left/1e3)%60;
+    const lastDay=left<864e5;
+    const timer={on:xmas,ended:season&&left<=0,label:lastDay?'LAST DAY · CHRISTMAS PRICES END IN':'CHRISTMAS PRICES END IN',
+      units:[[dd,'DAYS'],[hh,'HOURS'],[mm,'MIN'],[ss,'SEC']].map(([v,l],i)=>({v:p2(v),l,bg:i===3||lastDay?'#7A1F2B':'#2E4E3F'})),
+      aria:`Christmas prices end in ${dd} days, ${hh} hours and ${mm} minutes`,
+      note:'Ends December 25 at midnight. Book a call before then to lock the price.'};
+    const ribbon=`Christmas sale · save up to 35% on custom builds · ends in ${dd}d ${p2(hh)}h ${p2(mm)}m · See prices →`;
+    const ph=st.ph===undefined?0:st.ph;
+    const CR='#F2E4D1',EV='#1F3B2E',CB='#7A1F2B',CN='#8B4E2F';
+
+    /* intro 1: Nine Cells mark builds, then zooms through the first cell */
+    const MC=[[10,10,24],[38,10,24],[66,10,24],[10,38,24],[38,38,24],[74,46,8],[10,66,24],[46,74,8],[74,74,8]];
+    const ord=[0,1,2,3,4,7,6,8,5];
+    const cells=MC.map(([x,y,s],i)=>({x,y,s,r:s===8&&xmas?'50%':'0',bg:s===8?(xmas?(i===7?'#D08A5E':'#B54452'):CR):CR,
+      k:ph>=1?1:0,o:ph>=1?1:0,d:ord.indexOf(i)*130,inner:i===0&&ph>=2?1:0}));
+    const intro={show:ph<4,op:ph>=3?0:1,tf:ph>=2?'translate(61.6px,61.6px) scale(64)':'none',cells,wordOp:ph===1?1:0,wordY:ph>=1?0:12};
+
+    /* intro 2: tree builds square by square, then the lockup with NINETOFIVE becoming NINETOFINE */
+    const R=(s=>()=>(s=s*16807%2147483647)/2147483647)(42);
+    const pts=[{x:7,y:0,k:'star'},{x:6,y:1,k:'star'},{x:7,y:1,k:'star'},{x:8,y:1,k:'star'}];
+    const rows=[[7,1],[6,3],[5,5],[6,3],[5,5],[4,7],[3,9],[5,5],[4,7],[3,9],[2,11],[1,13]];
+    rows.forEach(([x0,w],r)=>{const row=[];for(let i=0;i<w;i++)row.push({x:x0+i,y:r+2,k:'leaf'});if(r%2)row.reverse();pts.push(...row)});
+    for(let r=14;r<16;r++)for(let i=6;i<9;i++)pts.push({x:i,y:r,k:'trunk'});
+    const orn=['#B54452','#D08A5E','#F7EBDC'];
+    const sq=pts.map((p,i)=>{const o=p.k==='leaf'&&R()<.2;
+      return {x:(p.x/15*100+.5).toFixed(2),y:(p.y/17*100+.45).toFixed(2),k:ph>=3?1:0,d:i*50,
+        c:p.k==='star'?'#E9C39A':p.k==='trunk'?CN:o?orn[i%3]:(i%4===0?'#CFE0D2':'#A9C3AF'),cls:(o||p.k==='star')&&ph>=5?'nf-tw':''}});
+    const loader={show:ph<10,op:ph>=9?0:1,sq,bar:ph>=3?'100%':'0%',lockOp:ph>=5?1:0,lockY:ph>=5?0:14,
+      vCls:ph>=6?'nf-vout':'',nCls:ph>=7?'nf-nin':'',nOp:ph>=7?1:0,capOp:ph>=8?1:0,cap:xmas?'MERRY CHRISTMAS':'WELCOME'};
+
+    /* snow caps on each letter of the real wordmark (measured from the logo file) */
+    const L=[[0.9,12.1],[12.9,14.9],[15.7,26.9],[27.7,36.1],[39.0,48.0],[49.9,64.3],[65.1,73.5],[75.4,77.4],[78.2,89.3],[90.1,98.6]];
+    const DEP=28;
+    const extr=Array.from({length:DEP},(_,i)=>({z:-(DEP-i)*1.6,src:'/_blob/'+(i<8?'75df23939b87312c1d61b19f8cc9b140':'271dedc4dce512b12bb0d19f272b58ea')}));
+    /* fairy lights draped across the letters */
+    const anc=[[-30,60],[360,70],[760,64],[1150,72],[1540,62],[1930,70],[2170,58]];
+    let wire=`M${anc[0][0]} ${anc[0][1]}`;const bulbs=[];const LC=['#E0505F','#F2C46B','#FFF1DC','#E88A4E'];
+    for(let i=0;i<anc.length-1;i++){const [x0,y0]=anc[i],[x1,y1]=anc[i+1];const cx=(x0+x1)/2,cy=2*245-(y0+y1)/2;
+      wire+=` Q${cx} ${cy} ${x1} ${y1}`;
+      for(let k=1;k<=6;k++){const t=k/7,u=1-t;const x=u*u*x0+2*u*t*cx+t*t*x1,y=u*u*y0+2*u*t*cy+t*t*y1;
+        const dx=2*u*(cx-x0)+2*t*(x1-cx),dy=2*u*(cy-y0)+2*t*(y1-cy);const n=bulbs.length;
+        bulbs.push({x:x.toFixed(1),y:y.toFixed(1),a:(Math.atan2(dy,dx)*180/Math.PI*.35).toFixed(1),c:LC[n%4],d:(n*173)%1600,dur:1300+(n*97)%900});}}
+    const spark=[[120,-70,.9],[520,-40,.6],[880,-90,1],[1290,-55,.7],[1700,-85,.95],[2060,-40,.6],[300,430,.5],[1980,420,.55],[-60,260,.6],[2200,250,.7]].map(([x,y,sc],i)=>({x,y,s:sc,d:i*260}));
+    const lights={wire,bulbs,spark};
+    const R2=(s=>()=>(s=s*16807%2147483647)/2147483647)(7);
+    const snow=Array.from({length:44},()=>({l:Math.round(R2()*100),z:2+Math.round(R2()*4),o:(.35+R2()*.6).toFixed(2),dur:(9+R2()*10).toFixed(1),delay:(-R2()*18).toFixed(1),dx:Math.round(R2()*60-30)}));
+
+    /* pricing: normal price, Christmas price */
+    const P=[
+      {name:'Custom website',desc:'A fast, interactive website designed around your business.',was:500,now:400,inc:['Custom design with motion','Up to 6 pages, mobile first','Booking or contact form','Two rounds of changes'],time:'2 to 3 weeks'},
+      {name:'Website + system',desc:'Your website plus one business system, working together.',was:1700,now:1100,inc:['Everything in Custom website','One system: booking, POS, loyalty or quotes','Owner dashboard and staff logins','One month of support'],time:'4 to 6 weeks',best:true},
+      {name:'Business system',desc:'A web app for running the business, no marketing site.',was:1000,now:750,inc:['POS, booking, loyalty, generator or AI agent','Dashboard and reports','Roles for owner and staff','One month of support'],time:'3 to 5 weeks'}];
+    const money=n=>'$'+n.toLocaleString('en-US');
+    const prices=P.map(p=>({name:p.name,desc:p.desc,time:p.time,best:!!p.best,sale:xmas,now:money(xmas?p.now:p.was),was:money(p.was),save:money(p.was-p.now),inc:p.inc.map(t=>({t})),
+      bg:p.best?EV:'#FBF3E8',fg:p.best?CR:EV,bd:p.best?EV:'#DCC8AE',dot:p.best?CR:(xmas?CB:CN),cta:p.best?CB:EV}));
+    const priceNote=xmas?'Christmas prices apply to projects booked by December 25, 2026. Starting prices; your fixed quote comes after a short call.':'Starting prices. Your fixed quote comes after a short call.';
+
+    /* demos inside the glass cells of the 3D logo */
+    const B='/_blob/';
+    const D=[
+      {name:'Halden Dental',kind:'Clinic website + booking',tag:'Booking system',href:'https://claude.ai/artifact/GuQ4WJqrUoP5AY132QpNVU',img:['c9433452ba22e21c12212e7d530947d0','6c716089807d6bc0e86712f171bd62fc','eed198b155edfb125b3d7321bcf723f4'],desc:'A calm dental studio site with live booking, a written price estimate and a front desk that runs the day.',feats:['Online booking','Price estimate','Front desk timeline','Waiting room screen']},
+      {name:'Blaze POS',kind:'Restaurant point of sale',tag:'POS',href:'https://claude.ai/artifact/5JdMAugbq7iKZqahSrMZ86',img:['6c072bfc6019a99f97bbe1e73efee800','f121e49efdb963a097d6315c08185cab','02144d149d30a72f51bcf8561aa46d51'],desc:'A photo menu till for a burger and pizza restaurant, with kitchen tickets and a shift report.',feats:['Photo menu','Item options','Kitchen display','Shift report']},
+      {name:'Plinth Estimates',kind:'Quote generator',tag:'Generator',href:'https://claude.ai/artifact/G8vMMmgVCWeMvTy91QZbRt',img:['2fef34f34b2eaf9d4e86e8e05e477d71','c38f7db944bbc9203fdf9d3f15ec8c65','5d03449297fea71fa4b5658085d87918'],desc:'Room-by-room interior estimates that turn into a signed client proposal.',feats:['Room measurements','Finish levels','Options compare','Online signing']},
+      {name:'Crumb Club',kind:'Loyalty program',tag:'Loyalty',href:'https://claude.ai/artifact/PFRC6pFwvUFwL4swnDv739',img:['7df705ba45a8236ab1b4c420b27fe072','861335f62d80ea89e620be9f5f6acc0a','b7e6e31350b9096f25de4ffd355bb631'],desc:'A bakery member club: phone stamp card, cashier stamping, campaigns and win-back nudges.',feats:['Member app','Cashier','Owner dashboard','Campaigns']},
+      {name:'Arkwell Builders',kind:'Company profile',tag:'Website',href:'https://claude.ai/artifact/Fy5CZ9chSjEVqfhLy9xzTh',img:['12c00f6ec20f962dc6837a52a6abf3d0','d7df659ce32f1377c6ae1d2365d16d75','fa65a37bb00166583f9ea873a1d72816'],desc:'A dark architectural company profile with real photos, an interactive house plan and a quote form.',feats:['Dusk hero','Services panel','Project lightbox','House plan']},
+      {name:'Your project here',kind:'The sixth cell is yours',tag:'Next build',href:'#contact',desc:'This cell is waiting for your business. Tell us what slows you down and we will build the tool for it.',feats:['Fixed price','Built for you','Interactive design'],self:true}];
+    const tagBg=[EV,CB,CN,EV,CN,CB];
+    const glassTint='linear-gradient(180deg, rgba(242,228,209,.22), rgba(242,228,209,.06))';
+    const pic=(id,a)=>`linear-gradient(180deg, rgba(242,228,209,${a}), rgba(31,59,46,.25)), url(${B}${id}) center / cover no-repeat`;
+    const hov=st.hov,P2=162,pos=[[0,0],[0,1],[0,2],[1,0],[1,1],[2,0]];
+    const open=i=>()=>this.setState({modal:i});
+    const bigCells=pos.map(([r,c],i)=>{const d=D[i],self=!!d.self,h=hov===i;
+      return {x:c*P2,y:r*P2,z:h?34:0,num:'0'+(i+1),label:self?'Your project':d.name,aria:d.name+', open details',
+        backBg:self?'rgba(122,31,43,.35)':'rgba(242,228,209,.08)',
+        topBg:self?'rgba(181,68,82,.45)':'rgba(242,228,209,.32)',
+        sideL:self?'rgba(122,31,43,.55)':pic(d.img[1],.12),sideR:self?'rgba(122,31,43,.55)':pic(d.img[2],.12),
+        core:self?CB:`url(${B}${d.img[0]}) center / cover no-repeat`,coreTxt:self?'+':'',
+        glass:self?'linear-gradient(160deg, rgba(181,68,82,.35), rgba(122,31,43,.12))':(h?'linear-gradient(160deg, rgba(242,228,209,.32), rgba(242,228,209,.06))':glassTint),
+        tagBg:self?CB:CR,tagInk:self?CR:EV,
+        open:open(i),enter:()=>this.setState({hov:i}),leave:()=>this.setState({hov:null})}});
+    const smallCells=[[1,2,'$','Pricing','#pricing',CB],[2,1,'+','Why us','#why',CN],[2,2,'→','Contact','#contact',CB]].map(([r,c,g,a,h,b],i)=>({x:c*P2+46.5,y:r*P2+46.5,glyph:g,aria:a,href:h,delay:(i*.7)+'s',cube:!xmas,ball:xmas,ballBg:b}));
+    const demoList=D.map((d,i)=>({num:'0'+(i+1),name:d.name,kind:d.kind,open:open(i)}));
+    const mi=st.modal,md=mi===undefined||mi===null?null:D[mi];
+    const modal=md?{open:true,name:md.name,desc:md.desc,tag:md.tag,tagBg:tagBg[mi],href:md.href,cta:md.self?'Start your project':'Visit the demo ↗',feats:md.feats.map(t=>({t})),hasImg:!md.self,img:md.self?'':B+md.img[0]}:{open:false,name:'',desc:'',tag:'',tagBg:EV,href:'#',cta:'',feats:[],hasImg:false,img:''};
+    const rx=st.rx??-16,ry=st.ry??22;
+    const wrx=st.wrx??-14,wry=st.wry??-10;
+    const onWTilt=e=>{const r=e.currentTarget.getBoundingClientRect();const px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;if(this._wraf)return;this._wraf=requestAnimationFrame(()=>{this._wraf=null;this.setState({wrx:Math.round((-14+py*14)*10)/10,wry:Math.round((-10+px*24)*10)/10})})};
+    const onTilt=e=>{const r=e.currentTarget.getBoundingClientRect();const px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;if(this._raf)return;this._raf=requestAnimationFrame(()=>{this._raf=null;this.setState({rx:Math.round((-16-py*26)*10)/10,ry:Math.round((22+px*36)*10)/10})})};
+    const mission=[
+      {num:'01',title:'Works while you sleep.',back:'Your system confirms, reminds and follows up on its own. You only step in when a decision is needed.',bg:EV,img:B+'4ed35db3953d8f2e94da7ed670df2eaf',alt:'A cafe terrace glowing warm at night after closing'},
+      {num:'02',title:'Easy for everyone.',back:'Simple for you, clear for your customers. Each person sees exactly what they need.',bg:CN,img:B+'99d7151d8bd7ab79b13947e4481a8900',alt:'A smiling shop owner taking a phone payment at the counter'},
+      {num:'03',title:'Too good to stop using.',back:'Smooth, interactive design people enjoy every day, so your team actually sticks with it.',bg:CB,img:B+'86581b7170fe0c30bc9d502c872d3ba4',alt:'A cafe owner showing a customer the menu on a tablet'}];
+    return {xmas,notXmas:!xmas,timer,ribbon,pricePad:xmas?'64px 48px 100px 48px':'100px 48px',intro,loader,skipShow:ph<9,extr,lights,snow,prices,priceNote,bigCells,smallCells,demoList,modal,mission,rx,ry,onTilt,wrx,wry,onWTilt,onWReset:()=>this.setState({wrx:-14,wry:-10}),
+      heroPad:xmas?'44px 48px 96px 48px':'60px 48px 100px 48px',
+      heroLine:xmas?'Business tools that work like they care. This Christmas, custom builds are up to 35% off.':'POS, booking systems, generators and AI agents. Interactive, fast and easy for you and your customers.',
+      heroCta:xmas?'See Christmas prices':'See prices',
+      skip:()=>{(this._t||[]).forEach(clearTimeout);this.setState({ph:10})},
+      onTiltReset:()=>this.setState({rx:-16,ry:22}),closeModal:()=>this.setState({modal:null}),replay:()=>{if(typeof window!=='undefined')window.scrollTo(0,0);this.playIntro()}};
+  }
+}
+</script>
+</body>
+</html>

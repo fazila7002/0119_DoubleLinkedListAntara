@@ -1,0 +1,369 @@
+<meta charset="utf-8">
+<title>Plinth Estimates</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work with confidence: an interior estimator a contractor uses daily and sends to clients
+   IDEA a bold geometric invoice: charcoal sheet, orange header bars, Bauhaus quarter circles and a star seal
+   PICTURE the proposal sheet itself, plus the live cost ring and room plan while editing
+   COLOUR charcoal, white, signal orange-red, sun yellow, cobalt blue
+   TYPE Montserrat throughout, 800 for titles
+   LAYOUT numbered step sidebar with descriptions; each step is one screen with a guide strip and a next-step button */
+:root{color-scheme:light;--ch:#1F1F21;--ch2:#2A2A2D;--ch3:#36363A;--wh:#FFFFFF;--pa:#F4F4F2;--or:#EE4B22;--ye:#F7D33C;--bl:#3A63C5;--ink:#1F1F21;--mute:#6B6B70;--line:#E3E3DF;--ok:#1E8A55}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--pa);color:var(--ink);font:15px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+.shell{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100%}
+/* sidebar */
+.side{background:var(--ch);color:#fff;padding:24px 18px;padding-left:max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh;overflow:hidden}
+.side .geo{position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;pointer-events:none;opacity:.95}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:.02em}
+.brand small{display:block;font-weight:500;font-size:12.5px;color:#B8B8BD;letter-spacing:0}
+.proj{border-top:1px solid #3E3E43;border-bottom:1px solid #3E3E43;padding:12px 0}
+.proj small{display:block;color:#A8A8AE;font-size:12.5px}
+.proj b{display:block;font-size:14.5px;line-height:1.35}
+.nav{display:flex;flex-direction:column;gap:6px;position:relative;z-index:1}
+.nav button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;align-items:start;border:0;background:none;color:#fff;border-radius:16px;padding:10px 12px;text-align:left}
+.nav button:hover{background:var(--ch2)}
+.nav .n{grid-row:span 2;width:34px;height:34px;border-radius:50%;border:2px solid #55555B;display:grid;place-items:center;font-weight:700;font-size:13px;color:#C9C9CE}
+.nav b{font-size:15px;font-weight:700;display:flex;justify-content:space-between;gap:6px}
+.nav small{font-size:12.5px;color:#A8A8AE;line-height:1.4}
+.nav button[aria-current=page]{background:var(--or)}
+.nav button[aria-current=page] .n{background:#fff;border-color:#fff;color:var(--or)}
+.nav button[aria-current=page] small{color:#FFE2D8}
+.nav button.done .n{border-color:var(--ye);color:var(--ye)}
+.nav .ct{font-size:11.5px;font-weight:700;background:var(--ye);color:var(--ink);border-radius:99px;padding:1px 8px;align-self:center}
+.stot{margin-top:auto;position:relative;z-index:1}
+.stot small{color:#B8B8BD;font-size:13px;font-weight:600}
+.stot b{display:block;font-weight:800;font-size:30px;line-height:1.1}
+/* main */
+.main{padding:26px clamp(16px,3vw,40px) 56px;padding-right:max(clamp(16px,3vw,40px),env(safe-area-inset-right,0px))}
+.guide{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--wh);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 18px;margin-bottom:22px;font-size:14px}
+.guide .st{font-weight:700;color:var(--or);white-space:nowrap}
+.guide .tx{flex:1 1 260px;color:var(--mute)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 24px;margin-bottom:20px}
+h1{font-weight:800;font-size:clamp(30px,4vw,48px);line-height:1;margin:0;letter-spacing:-.01em;text-transform:uppercase}
+h2{font-weight:800;font-size:18px;margin:0 0 14px;text-transform:uppercase;letter-spacing:.02em}
+.sub{color:var(--mute);margin:8px 0 0;max-width:620px}
+.card{background:var(--wh);border-radius:22px;padding:22px;border:1px solid var(--line)}
+.dk{background:var(--ch);color:#fff;border:0;position:relative;overflow:hidden}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:700;min-height:46px;background:var(--or);color:#fff}
+.btn:hover{background:#D23C15}
+.btn.ch{background:var(--ch)}.btn.ch:hover{background:#000}
+.btn.ghost{background:var(--wh);border:1.5px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.sm{padding:6px 14px;min-height:38px;font-size:13.5px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.f{display:flex;flex-direction:column;gap:5px}
+.f label{font-size:13px;font-weight:700;color:var(--mute)}
+.f input,.f select{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:#fff;width:100%}
+.f input:focus,.f select:focus{border-color:var(--or);outline:none}
+.hint{font-size:12.5px;color:var(--mute);font-weight:500}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0}
+/* overview */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.kpi{border-radius:22px;padding:18px;background:var(--wh);border:1px solid var(--line);position:relative;overflow:hidden}
+.kpi small{font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+.kpi b{display:block;font-weight:800;font-size:32px;line-height:1.15;margin-top:4px}
+.kpi.k1{background:var(--ch);color:#fff;border:0}
+.kpi.k2{background:var(--or);color:#fff;border:0}
+.kpi.k4{background:var(--ye);border:0}
+.ov{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.ring{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:center}
+.leg{display:flex;flex-direction:column;gap:9px;font-size:14px}
+.leg div{display:flex;justify-content:space-between;gap:8px}
+.rbars{display:flex;flex-direction:column;gap:8px}
+.rbars button{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;border:0;background:none;padding:6px 0;text-align:left}
+.rbars button:hover span:first-child{color:var(--or)}
+.rbars i{display:block;height:12px;border-radius:99px;background:var(--bl)}
+/* rooms */
+.rooms{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+.rlist{display:flex;flex-direction:column;gap:8px}
+.ri{border:1.5px solid var(--line);background:var(--wh);border-radius:16px;padding:12px 14px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline}
+.ri:hover{border-color:var(--ink)}
+.ri[aria-current=true]{background:var(--ch);color:#fff;border-color:var(--ch)}
+.ri[aria-current=true] small{color:#B8B8BD}
+.ri b{font-size:14.5px}
+.ri small{grid-column:1/-1;color:var(--mute);font-size:12.5px}
+.ed{display:flex;flex-direction:column;gap:18px}
+.edh{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.edh .f{flex:1 1 220px}
+.edh input.rn{font-weight:800;font-size:22px;text-transform:uppercase}
+.seg{display:inline-flex;background:var(--pa);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13.5px;color:var(--mute);min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ch);color:#fff}
+.dimg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px}
+.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.plan{margin-top:12px;height:170px;border-radius:18px;background:var(--ch);display:grid;place-items:center;background-image:linear-gradient(#333336 1px,transparent 1px),linear-gradient(90deg,#333336 1px,transparent 1px);background-size:14px 14px}
+.plan div{border:3px solid var(--ye);background:rgba(238,75,34,.25);display:grid;place-items:center;font-weight:800;color:#fff;transition:width .25s,height .25s;border-radius:4px}
+.areas{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:13.5px;color:var(--mute)}
+.areas b{color:var(--ink)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0 4px}
+.tbl thead th{background:var(--or);color:#fff;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;text-align:left}
+.tbl thead th:first-child{border-radius:999px 0 0 999px}
+.tbl thead th:last-child{border-radius:0 999px 999px 0;text-align:right}
+.tbl td{padding:10px 12px;vertical-align:middle}
+.tbl tbody tr:nth-child(even) td{background:var(--pa)}
+.tbl tbody tr:nth-child(even) td:first-child{border-radius:14px 0 0 14px}
+.tbl tbody tr:nth-child(even) td:last-child{border-radius:0 14px 14px 0}
+.tbl td:last-child{text-align:right}
+.tbl small{display:block;color:var(--mute);font-size:12.5px}
+.tg{position:relative;width:46px;height:26px;display:inline-block}
+.tg input{opacity:0;position:absolute;inset:0;margin:0;cursor:pointer;z-index:1}
+.tg span{position:absolute;inset:0;border-radius:99px;background:#CFCFCB;transition:.2s;pointer-events:none}
+.tg span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.tg input:checked+span{background:var(--or)}
+.tg input:checked+span::after{left:23px}
+.tg input:focus-visible+span{outline:3px solid var(--ye);outline-offset:2px}
+.qn{width:76px;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;text-align:right}
+.edf{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--ch);color:#fff;border-radius:22px;padding:16px 20px}
+.edf b{font-weight:800;font-size:28px}
+/* tables generic */
+.scroll{overflow-x:auto}
+table.grid{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:14.5px}
+table.grid th{background:var(--or);color:#fff;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;text-align:left}
+table.grid th:first-child{border-radius:999px 0 0 999px}table.grid th:last-child{border-radius:0 999px 999px 0}
+table.grid td{padding:10px 12px}
+table.grid tbody tr:nth-child(even) td{background:var(--pa)}
+table.grid td.n,table.grid th.n{text-align:right;white-space:nowrap}
+table.grid input{width:90px;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;text-align:right}
+.up{color:var(--or)}.dn{color:var(--ok)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:18px}
+.opt{border:1.5px solid var(--line);border-radius:22px;padding:18px;background:var(--wh);display:flex;flex-direction:column;gap:8px}
+.opt.cur{background:var(--ch);color:#fff;border-color:var(--ch)}
+.opt .big{font-weight:800;font-size:30px}
+/* proposal sheet */
+.sheet{max-width:880px;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(0,0,0,.6);background:#fff}
+.sh-top{background:var(--ch);color:#fff;padding:clamp(24px,5vw,52px);position:relative;overflow:hidden}
+.sh-top .geo{position:absolute;right:0;top:0;width:min(250px,40%);height:auto}
+.sh-top .co{font-size:14px;color:#D6D6DA;padding-bottom:10px;border-bottom:1px solid #4A4A4F;display:inline-block;margin-bottom:22px}
+.sh-top h2{font-size:clamp(46px,9vw,88px);line-height:.95;margin:0 0 26px;letter-spacing:.01em}
+.sh-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:28px;position:relative;z-index:1}
+.sh-meta small{display:block;font-weight:700;font-size:13px;margin-bottom:2px}
+.sh-meta p{margin:0;font-size:13.5px;color:#D6D6DA}
+.sh-tot{text-align:right}
+.sh-tot span{font-size:18px}
+.sh-tot b{display:block;font-size:clamp(30px,5vw,44px);font-weight:800}
+.sh-top table{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:14px;position:relative;z-index:1}
+.sh-top th{background:var(--or);color:#fff;font-size:12.5px;font-weight:700;padding:11px 14px;text-align:left}
+.sh-top th:first-child{border-radius:999px 0 0 999px}.sh-top th:last-child{border-radius:0 999px 999px 0;text-align:right}
+.sh-top td{padding:10px 14px;color:#E8E8EA}
+.sh-top tr.rm td{font-weight:700;color:#fff;padding-top:16px}
+.sh-top tbody tr:nth-child(even):not(.rm) td{background:var(--ch3)}
+.sh-top tbody tr:nth-child(even):not(.rm) td:first-child{border-radius:14px 0 0 14px}
+.sh-top tbody tr:nth-child(even):not(.rm) td:last-child{border-radius:0 14px 14px 0}
+.sh-top td.n,.sh-top th.n{text-align:right;white-space:nowrap}
+.sh-sum{display:grid;grid-template-columns:1fr auto;gap:8px 30px;max-width:320px;margin:18px 0 0 auto;font-size:14px;position:relative;z-index:1}
+.sh-sum span{border-bottom:1px solid #4A4A4F;padding-bottom:6px;font-weight:700}
+.sh-sum b{border-bottom:1px solid #4A4A4F;padding-bottom:6px;text-align:right;font-weight:600}
+.sh-bot{padding:clamp(24px,5vw,52px);position:relative}
+.sh-bot .geo2{position:absolute;left:0;top:-70px;width:130px;height:auto}
+.sh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;font-size:14px}
+.sh-grid small{display:block;font-weight:700;margin-bottom:4px}
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.sched div{border-radius:16px;padding:12px 14px;background:var(--pa)}
+.sched div:nth-child(1){border-left:5px solid var(--or)}.sched div:nth-child(2){border-left:5px solid var(--ye)}.sched div:nth-child(3){border-left:5px solid var(--bl)}
+.sched small{display:block;color:var(--mute);font-size:12.5px}
+.accept{border:2px dashed var(--or);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.accepted{border:2px solid var(--ok);background:#E7F5EE;border-radius:20px;padding:18px}
+.sig{font-family:'Brush Script MT','Segoe Script',cursive;font-size:34px}
+.contact{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:24px;font-size:14px}
+.contact span{display:flex;align-items:center;gap:8px}
+.contact i{width:26px;height:26px;border-radius:50%;background:var(--or);display:inline-block;flex:none}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ch);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;z-index:60;border:2px solid var(--ye)}
+.foot{color:var(--mute);font-size:13px;margin-top:36px}
+@media(max-width:1100px){.ov{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1380px){.dimg{grid-template-columns:minmax(0,1fr)}.plan{height:140px}}
+@media(max-width:880px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px))}.side .geo{display:none}.proj{display:none}.nav{flex-direction:row;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}.nav button{flex:none;width:210px;scroll-snap-align:start}.stot{margin:0}.rooms{grid-template-columns:minmax(0,1fr)}.rlist{flex-direction:row;overflow-x:auto;padding-bottom:4px}.ri{flex:none;min-width:180px}.guide{border-radius:20px}}
+@media(max-width:560px){.ring{grid-template-columns:130px minmax(0,1fr)}.sched{grid-template-columns:minmax(0,1fr)}.sh-meta{grid-template-columns:minmax(0,1fr)}.sh-tot{text-align:left}.tbl td,.tbl th{padding:8px 6px}}
+</style>
+
+<div class="shell">
+  <aside class="side">
+    <svg class="geo" viewBox="0 0 180 180" aria-hidden="true"><path d="M180 0v90A90 90 0 0 1 90 0z" fill="#3A63C5"/><circle cx="120" cy="120" r="56" fill="#F7D33C"/><circle cx="120" cy="120" r="30" fill="#EE4B22"/><path d="M120 104l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#fff"/></svg>
+    <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M0 34V17A17 17 0 0 1 17 34z" fill="#EE4B22"/><path d="M17 0h17v17A17 17 0 0 1 17 0z" fill="#3A63C5"/><circle cx="25" cy="25" r="8" fill="#F7D33C"/></svg><span>PLINTH<small>Interior estimates</small></span></div>
+    <div class="proj" id="sproj"></div>
+    <nav class="nav" aria-label="Steps" id="nav"></nav>
+    <div class="stot" id="stot"></div>
+  </aside>
+  <main class="main"><div id="view"></div>
+    <p class="foot">Sample project, rates and client. Changes are saved in this browser. <button class="btn ghost sm" id="reset">Reset demo</button> · Built by Ninetofine Studio</p></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+{
+const CATS=[['Flooring','#3A63C5'],['Finishes','#F7D33C'],['Joinery','#EE4B22'],['Electrical','#1F1F21'],['Prep','#9AA7C9'],['Extras','#B8B8B2']];
+const catCol=c=>CATS.find(x=>x[0]===c)[1];
+const TIERS=[['std','Standard'],['prem','Premium'],['lux','Luxury']];
+const RATES0=[
+ {k:'floor',n:'Flooring, supply and lay',u:'sq ft',cat:'Flooring',r:{std:6,prem:11,lux:22}},
+ {k:'paint',n:'Wall paint, two coats',u:'sq ft',cat:'Finishes',r:{std:1.6,prem:2.4,lux:3.8}},
+ {k:'ceil',n:'Ceiling finish',u:'sq ft',cat:'Finishes',r:{std:3,prem:5.5,lux:9}},
+ {k:'join',n:'Built-in joinery',u:'lin ft',cat:'Joinery',r:{std:180,prem:320,lux:560}},
+ {k:'light',n:'Lighting point',u:'each',cat:'Electrical',r:{std:95,prem:160,lux:290}},
+ {k:'demo',n:'Strip-out and prep',u:'sq ft',cat:'Prep',r:{std:2.5,prem:2.5,lux:2.5}}];
+const STEPS=[
+ {k:'overview',n:'Overview',d:'Project details, totals and where the money goes',tip:'Start here. Fill in the project and client, then check the totals.'},
+ {k:'rooms',n:'Rooms',d:'Measure each room and pick its finish level',tip:'Pick a room on the left, type its size, switch items on or off. Prices update as you type.'},
+ {k:'rates',n:'Rates',d:'Your cost per unit for each finish level',tip:'Set your own costs once. Every room and option recalculates.'},
+ {k:'options',n:'Options',d:'Save versions and compare them side by side',tip:'Save the current estimate as an option, change finishes, save again, compare.'},
+ {k:'proposal',n:'Proposal',d:'The document your client sees and signs',tip:'This is what the client sees. Your costs and markup stay hidden. They can sign online.'}];
+const KEY='plinth-estimates-v3';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $f=n=>'$'+Math.round(n).toLocaleString('en-US');
+const $c=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=(v,d=0)=>{const x=parseFloat(v);return isNaN(x)||x<0?d:x};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let uid=Date.now();const nid=()=>'r'+(uid++);
+const room=(name,L,W,H,tier,sc)=>({id:nid(),name,L,W,H,tier,sc:Object.assign({floor:true,paint:true,ceil:false,join:0,light:0,demo:true},sc),extras:[]});
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function seed(){
+  const rooms=[room('Living room',18,14,9,'prem',{ceil:true,join:10,light:6}),room('Kitchen',12,10,9,'lux',{join:16,light:5}),room('Primary bedroom',14,12,9,'prem',{join:8,light:4}),room('Bathroom',8,7,8.5,'lux',{paint:false,light:3}),room('Hallway',15,4,9,'std',{light:3,demo:false})];
+  rooms[1].extras.push({id:nid(),n:'Quartz worktop install',q:1,c:1450});
+  const p={rates:clone(RATES0),proj:{name:'Harbor View apartment refit',client:'Elena Marsh',addr:'88 Harbor St, Unit 12B, Seattle WA',no:'PL-2026-041',date:todayStr()},markup:22,cont:5,tax:8,rooms,options:[],accepted:null,seen:{overview:1}};
+  p.options.push({id:'o1',name:'Option A · Premium mix',rooms:clone(rooms)});
+  const b=clone(rooms);b.forEach(r=>r.tier='std');p.options.push({id:'o2',name:'Option B · Standard throughout',rooms:b});
+  return p;
+}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.rooms)S=seed();
+S.seen=S.seen||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};save();
+let view='overview',sel=S.rooms[0].id;
+function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,2600)}
+const rate=k=>S.rates.find(x=>x.k===k);
+function calc(r){
+  const fa=r.L*r.W,wa=2*(r.L+r.W)*r.H*0.85,L=[];
+  const add=(k,q)=>{if(q>0){const rt=rate(k),c=rt.r[r.tier];L.push({k,n:rt.n,u:rt.u,cat:rt.cat,q,rate:c,cost:q*c})}};
+  if(r.sc.demo)add('demo',fa);if(r.sc.floor)add('floor',fa);if(r.sc.paint)add('paint',wa);if(r.sc.ceil)add('ceil',fa);add('join',num(r.sc.join));add('light',num(r.sc.light));
+  r.extras.forEach(x=>{if(x.n&&num(x.c)>0)L.push({k:'x'+x.id,n:x.n,u:'item',cat:'Extras',q:num(x.q,1),rate:num(x.c),cost:num(x.q,1)*num(x.c)})});
+  return {fa,wa,lines:L,cost:L.reduce((a,l)=>a+l.cost,0)};
+}
+function totals(rooms){
+  const m=1+S.markup/100,R=rooms.map(r=>({r,...calc(r)}));
+  const cost=R.reduce((a,x)=>a+x.cost,0),price=cost*m,cont=price*S.cont/100,tax=(price+cont)*S.tax/100,total=price+cont+tax;
+  const area=rooms.reduce((a,r)=>a+r.L*r.W,0),cat={};
+  R.forEach(x=>x.lines.forEach(l=>cat[l.cat]=(cat[l.cat]||0)+l.cost*m));
+  return {R,cost,price,cont,tax,total,area,cat,profit:price-cost,m};
+}
+function shell(){
+  const T=totals(S.rooms);
+  $('#sproj').innerHTML=`<small>Project</small><b>${esc(S.proj.name)}</b><small style="margin-top:3px">for ${esc(S.proj.client)}</small>`;
+  const ct={rooms:S.rooms.length,options:S.options.length,proposal:S.accepted?'Signed':''};
+  $('#nav').innerHTML=STEPS.map((s,i)=>`<button data-v="${s.k}" ${view===s.k?'aria-current="page"':''} class="${S.seen[s.k]&&view!==s.k?'done':''}"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${s.n}${ct[s.k]?`<span class="ct">${ct[s.k]}</span>`:''}</b><small>${s.d}</small></button>`).join('');
+  $('#stot').innerHTML=`<small>Client total, with tax</small><b>${$f(T.total)}</b>`;
+}
+function guide(){const i=STEPS.findIndex(s=>s.k===view),nx=STEPS[i+1];return `<div class="guide"><span class="st">Step ${i+1} of 5</span><span class="tx">${STEPS[i].tip}</span>${nx?`<button class="btn sm" data-v="${nx.k}">Next: ${nx.n} →</button>`:`<button class="btn sm ch" data-v="overview">Back to overview</button>`}</div>`}
+function render(){S.seen[view]=1;save();shell();$('#view').innerHTML=guide()+({overview:vOverview,rooms:vRooms,rates:vRates,options:vOptions,proposal:vProp})[view]()}
+function ring(cat,total){
+  let a=-Math.PI/2,s='';const R=72,r=44,cx=85,cy=85;
+  CATS.forEach(([c,col])=>{const v=cat[c]||0;if(!v||!total)return;const f=v/total,b=a+f*Math.PI*2-0.0001,lg=f>.5?1:0;
+    const p=(ang,rad)=>[cx+rad*Math.cos(ang),cy+rad*Math.sin(ang)];const [x1,y1]=p(a,R),[x2,y2]=p(b,R),[x3,y3]=p(b,r),[x4,y4]=p(a,r);
+    s+=`<path d="M${x1} ${y1}A${R} ${R} 0 ${lg} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 ${lg} 0 ${x4} ${y4}Z" fill="${col}" stroke="#fff" stroke-width="2"/>`;a=b+0.0001});
+  const area=Math.max(1,S.rooms.reduce((x,r)=>x+r.L*r.W,0));
+  return `<svg viewBox="0 0 170 170" width="100%" role="img" aria-label="Cost split by trade">${s}<text x="85" y="80" text-anchor="middle" font-size="11" fill="#6B6B70" font-family="Montserrat" font-weight="600">PER SQ FT</text><text x="85" y="101" text-anchor="middle" font-size="21" font-weight="800" fill="#1F1F21" font-family="Montserrat">${$f(total/area)}</text></svg>`;
+}
+function vOverview(){
+  const T=totals(S.rooms),mx=Math.max(1,...T.R.map(x=>x.cost));
+  return `<div class="head"><div><h1>${esc(S.proj.name)}</h1><p class="sub">${esc(S.proj.client)} · ${esc(S.proj.addr)} · ${esc(S.proj.no)}</p></div></div>
+  <div class="kpis"><div class="kpi k1"><small>Client total, with tax</small><b>${$f(T.total)}</b></div><div class="kpi k2"><small>Cost per sq ft</small><b>${$f(T.total/Math.max(1,T.area))}</b></div><div class="kpi"><small>Area · ${S.rooms.length} rooms</small><b>${Math.round(T.area)} sq ft</b></div><div class="kpi k4"><small>Your profit · internal</small><b>${$f(T.profit)}</b></div></div>
+  <div class="ov"><section class="card"><h2>Where the money goes</h2><div class="ring">${ring(T.cat,T.price)}<div class="leg">${CATS.filter(c=>T.cat[c[0]]).map(([c,col])=>`<div><span><span class="dot" style="background:${col};border:1px solid #ccc"></span>${c}</span><b class="num">${$f(T.cat[c])}</b></div>`).join('')}</div></div></section>
+  <section class="card"><h2>By room</h2><p class="hint" style="margin:-8px 0 10px">Click a room to edit it.</p><div class="rbars">${T.R.map(x=>`<button data-room="${x.r.id}"><span>${esc(x.r.name)}</span><i style="width:${x.cost/mx*100}%"></i><b class="num">${$f(x.cost*T.m)}</b></button>`).join('')}</div></section></div>
+  <div class="card" style="margin-top:18px"><h2>Project details</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">${[['name','Project name'],['client','Client'],['addr','Site address'],['no','Quote number']].map(([k,l])=>`<div class="f"><label for="p-${k}">${l}</label><input id="p-${k}" data-proj="${k}" value="${esc(S.proj[k])}"></div>`).join('')}
+  ${[['markup','Markup %','Added to your costs. Hidden from the client.'],['cont','Contingency %','Buffer for surprises, shown to the client.'],['tax','Sales tax %','Applied to works and contingency.']].map(([k,l,h])=>`<div class="f"><label for="s-${k}">${l}</label><input id="s-${k}" inputmode="decimal" data-set="${k}" value="${S[k]}"><span class="hint">${h}</span></div>`).join('')}</div></div>`;
+}
+function vRooms(){
+  const T=totals(S.rooms);if(!S.rooms.find(r=>r.id===sel))sel=S.rooms[0].id;
+  const x=T.R.find(y=>y.r.id===sel),r=x.r,i=S.rooms.indexOf(r);
+  const line=(k,label,type)=>{const rt=rate(k),c=rt.r[r.tier];const on=type==='n'?num(r.sc[k])>0:r.sc[k];const q=k==='paint'?x.wa:k==='join'||k==='light'?num(r.sc[k]):x.fa;
+    return `<tr><td style="width:70px">${type==='n'?`<input class="qn" type="number" min="0" step="1" aria-label="${label} quantity" data-rn="${k}" value="${num(r.sc[k])}">`:`<label class="tg"><input type="checkbox" aria-label="${label}" data-rc="${k}" ${on?'checked':''}><span></span></label>`}</td><td><b>${label}</b><small><span class="dot" style="background:${catCol(rt.cat)};width:8px;height:8px"></span>${rt.cat} · ${Math.round(q)} ${rt.u} × $${c}</small></td><td class="num">${on?$f(q*c*T.m):'–'}</td></tr>`};
+  const s=150/Math.max(r.L,r.W);
+  return `<div class="head"><div><h1>Rooms</h1><p class="sub">Room ${i+1} of ${S.rooms.length}. Choose a room, type its size and finish, switch items on or off.</p></div><button class="btn ch" id="addRoom">+ Add room</button></div>
+  <div class="rooms"><nav class="rlist" aria-label="Rooms">${T.R.map(y=>`<button class="ri" data-room="${y.r.id}" aria-current="${y.r.id===sel}"><b>${esc(y.r.name)}</b><span class="num">${$f(y.cost*T.m)}</span><small>${y.r.L} × ${y.r.W} ft · ${TIERS.find(t=>t[0]===y.r.tier)[1]}</small></button>`).join('')}</nav>
+  <section class="card ed"><div class="edh"><div class="f"><label for="rname">Room name</label><input id="rname" class="rn" data-rname value="${esc(r.name)}"></div><div class="f"><label>Finish level</label><div class="seg" role="group" aria-label="Finish level">${TIERS.map(([k,l])=>`<button data-tier="${k}" aria-pressed="${r.tier===k}">${l}</button>`).join('')}</div></div></div>
+    <div class="dimg"><div><div class="dims">${[['L','Length'],['W','Width'],['H','Height']].map(([k,l])=>`<div class="f"><label for="d${k}">${l}, ft</label><input id="d${k}" inputmode="decimal" data-dim="${k}" value="${r[k]}"></div>`).join('')}</div>
+      <div class="plan" aria-hidden="true"><div style="width:${r.L*s}px;height:${Math.max(22,r.W*s)}px">${r.L} × ${r.W}</div></div>
+      <div class="areas"><span>Floor <b class="num">${Math.round(x.fa)} sq ft</b></span><span>Walls <b class="num">${Math.round(x.wa)} sq ft</b></span><span>Openings already deducted</span></div></div>
+    <div><table class="tbl"><thead><tr><th>On</th><th>Item</th><th>Price</th></tr></thead><tbody>${line('demo','Strip-out and prep')}${line('floor','Flooring')}${line('paint','Wall paint')}${line('ceil','Ceiling finish')}${line('join','Joinery, lin ft','n')}${line('light','Lighting points','n')}
+      ${r.extras.map(e=>`<tr><td><button class="btn ghost sm" data-xdel="${e.id}" aria-label="Remove ${esc(e.n)}">Remove</button></td><td><input aria-label="Extra item name" data-xn="${e.id}" value="${esc(e.n)}" style="width:100%;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px"><small>Your cost $ <input class="qn" type="number" min="0" aria-label="Extra cost" data-xc="${e.id}" value="${num(e.c)}" style="width:96px"></small></td><td class="num">${$f(num(e.c)*num(e.q,1)*T.m)}</td></tr>`).join('')}</tbody></table>
+      <button class="btn ghost sm" id="xadd" style="margin-top:8px">+ Add a custom item</button></div></div>
+    <div class="edf"><div><small style="color:#B8B8BD;font-weight:600">${esc(r.name)} · client price</small><br><b>${$f(x.cost*T.m)}</b></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" id="delRoom">Remove room</button>${i<S.rooms.length-1?`<button class="btn sm" data-room="${S.rooms[i+1].id}">Next room: ${esc(S.rooms[i+1].name)} →</button>`:`<button class="btn sm" data-v="rates">All rooms done →</button>`}</div></div></section></div>`;
+}
+function vRates(){
+  return `<div class="head"><div><h1>Rates</h1><p class="sub">What each item costs you, per unit, at each finish level. Clients never see these numbers.</p></div><button class="btn ghost" id="resetRates">Restore default rates</button></div>
+  <div class="card scroll"><table class="grid"><thead><tr><th>Item</th><th>Trade</th><th>Unit</th>${TIERS.map(t=>`<th class="n">${t[1]}</th>`).join('')}</tr></thead><tbody>
+  ${S.rates.map(r=>`<tr><td><b>${esc(r.n)}</b></td><td><span class="dot" style="background:${catCol(r.cat)};border:1px solid #ccc"></span>${r.cat}</td><td>${r.u}</td>${TIERS.map(([k])=>`<td class="n">$ <input inputmode="decimal" aria-label="${esc(r.n)} ${k} rate" data-rate="${r.k}|${k}" value="${r.r[k]}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function vOptions(){
+  const cur=totals(S.rooms),O=S.options.map(o=>({o,T:totals(o.rooms)})),sel2=O.slice(-2);
+  let cmp='';
+  if(sel2.length===2){const [a,b]=sel2;const names=[...new Set([...a.o.rooms.map(r=>r.name),...b.o.rooms.map(r=>r.name)])];
+    const rv=(T,n)=>{const x=T.R.find(y=>y.r.name===n);return x?x.cost*T.m:0};
+    cmp=`<div class="card scroll"><h2>${esc(a.o.name)} vs ${esc(b.o.name)}</h2><table class="grid"><thead><tr><th>Room</th><th class="n">${esc(a.o.name.split(' · ')[0])}</th><th class="n">${esc(b.o.name.split(' · ')[0])}</th><th class="n">Difference</th></tr></thead><tbody>
+    ${names.map(n=>{const x=rv(a.T,n),y=rv(b.T,n),df=y-x;return `<tr><td>${esc(n)}</td><td class="n num">${$f(x)}</td><td class="n num">${$f(y)}</td><td class="n num ${df>0?'up':df<0?'dn':''}">${df>0?'+':df<0?'−':''}${$f(Math.abs(df))}</td></tr>`}).join('')}
+    <tr><td><b>Total with tax</b></td><td class="n num"><b>${$f(a.T.total)}</b></td><td class="n num"><b>${$f(b.T.total)}</b></td><td class="n num ${b.T.total>a.T.total?'up':'dn'}"><b>${b.T.total>a.T.total?'+':'−'}${$f(Math.abs(b.T.total-a.T.total))}</b></td></tr></tbody></table></div>`}
+  return `<div class="head"><div><h1>Options</h1><p class="sub">Save the estimate as an option, change finishes, save again. The two newest options are compared below.</p></div><button class="btn" id="saveOpt">Save current as option</button></div>
+  <div class="opts"><div class="opt cur"><small style="font-weight:700;color:var(--ye)">WORKING ESTIMATE</small><b>${esc(S.proj.name)}</b><span class="big">${$f(cur.total)}</span><span style="font-size:13.5px;color:#C9C9CE">${S.rooms.length} rooms · ${Math.round(cur.area)} sq ft</span></div>
+  ${O.map(({o,T})=>`<div class="opt"><b>${esc(o.name)}</b><span class="big">${$f(T.total)}</span><span style="color:var(--mute);font-size:13.5px">${o.rooms.length} rooms · ${$f(T.total/Math.max(1,T.area))} per sq ft</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-load="${o.id}">Load into estimate</button><button class="btn ghost sm" data-odel="${o.id}">Delete</button></div></div>`).join('')}</div>${cmp||'<p class="sub">Save two options to compare them side by side.</p>'}`;
+}
+const GEO=`<svg class="geo" viewBox="0 0 250 230" aria-hidden="true"><rect x="0" y="0" width="70" height="80" fill="#EE4B22"/><path d="M70 0h90v80A90 90 0 0 1 70 0z" fill="#fff"/><path d="M160 0h90v90A90 90 0 0 1 160 0z" fill="#3A63C5"/><path d="M160 80h90v40h-90z" fill="#F7D33C"/><circle cx="125" cy="165" r="62" fill="#F7D33C"/><circle cx="100" cy="150" r="40" fill="#EE4B22"/><path d="M100 128l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#fff"/></svg>`;
+function vProp(){
+  const T=totals(S.rooms),d=new Date(S.proj.date+'T12:00'),valid=new Date(d.getTime()+30*864e5);
+  const fmt=x=>x.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const pay=[['Deposit on signing',.3],['Mid-project, first fix done',.4],['On handover',.3]];
+  let n=0;
+  return `<div class="head"><div><h1>Proposal</h1><p class="sub">Exactly what ${esc(S.proj.client)} sees. Your costs and markup are not on it.</p></div></div>
+  <article class="sheet"><div class="sh-top">${GEO}<span class="co">Plinth Interiors</span><h2>PROPOSAL</h2>
+    <div class="sh-meta"><div><small>Prepared for:</small><p>${esc(S.proj.client)}<br>${esc(S.proj.name)}</p><p style="margin-top:10px">${esc(S.proj.addr)}</p></div><div class="sh-tot"><span>Total</span><b>${$c(T.total)}</b></div></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>No</th><th>Description</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>
+    ${T.R.map(x=>`<tr class="rm"><td></td><td colspan="3">${esc(x.r.name)} · ${TIERS.find(t=>t[0]===x.r.tier)[1]} finish</td><td class="n">${$f(x.cost*T.m)}</td></tr>`+x.lines.map(l=>{n++;return `<tr><td>${String(n).padStart(2,'0')}.</td><td>${esc(l.n)}</td><td class="n">${Math.round(l.q)} ${l.u}</td><td class="n">$${(l.rate*T.m).toFixed(2)}</td><td class="n">${$f(l.cost*T.m)}</td></tr>`}).join('')).join('')}</tbody></table></div>
+    <div class="sh-sum"><span>Works</span><b>${$c(T.price)}</b><span>Contingency (${S.cont}%)</span><b>${$c(T.cont)}</b><span>Sales tax (${S.tax}%)</span><b>${$c(T.tax)}</b></div></div>
+  <div class="sh-bot"><div class="sh-grid"><div><small>Proposal no.</small>${esc(S.proj.no)}</div><div><small>Date</small>${fmt(d)}</div><div><small>Valid until</small>${fmt(valid)}</div></div>
+    <p style="margin:22px 0 0;font-weight:700">Payment schedule</p><div class="sched">${pay.map(([l,p])=>`<div><small>${Math.round(p*100)}% · ${l}</small><b class="num">${$c(T.total*p)}</b></div>`).join('')}</div>
+    <p style="margin:0 0 18px;font-size:13.5px;color:var(--mute)"><b style="color:var(--ink)">Terms.</b> Prices are fixed for the scope above. Changes are quoted in writing before work. Contingency is only used with your approval.</p>
+    ${S.accepted?`<div class="accepted"><b style="color:var(--ok)">Accepted</b><div class="sig">${esc(S.accepted.name)}</div><span style="font-size:13.5px;color:var(--mute)">Signed ${new Date(S.accepted.at).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})} for ${$c(S.accepted.total)}</span><br><button class="btn ghost sm" id="unaccept" style="margin-top:10px">Withdraw acceptance (demo)</button></div>`:
+    `<form class="accept" id="acc"><b>Accept this proposal</b><div class="f"><label for="a-name">Type your full name to sign</label><input id="a-name" autocomplete="name" placeholder="${esc(S.proj.client)}"></div><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px"><input type="checkbox" id="a-ok" style="width:18px;height:18px;margin-top:2px;accent-color:var(--or)">I agree to the scope, total and payment schedule above.</label><p id="a-err" style="color:var(--or);margin:0;font-size:13.5px;font-weight:600"></p><button class="btn" type="submit">Accept and sign</button></form>`}
+    <div class="contact"><span><i></i>555-0172</span><span><i></i>hello@plinth.example</span><span><i></i>plinth.example</span></div></div></article>`;
+}
+const cur=()=>S.rooms.find(r=>r.id===sel);
+let tm;function soft(){clearTimeout(tm);tm=setTimeout(()=>{const a=document.activeElement,id=a&&a.id,pos=a&&a.selectionStart,ds=a&&a.dataset?Object.entries(a.dataset)[0]:null;render();let el=id?document.getElementById(id):ds?document.querySelector(`[data-${ds[0].replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}="${ds[1]}"]`):null;if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}},350)}
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+  if(d.dim){const v=num(t.value,NaN);if(!isNaN(v)&&v>0&&v<=200){cur()[d.dim]=v;save();soft()}return}
+  if(d.rn){cur().sc[d.rn]=Math.min(500,num(t.value));save();soft();return}
+  if(d.rname!==undefined){cur().name=t.value;save();shell();return}
+  if(d.proj){S.proj[d.proj]=t.value;save();shell();return}
+  if(d.set){const v=num(t.value,NaN);if(!isNaN(v)&&v<=100){S[d.set]=v;save();soft()}return}
+  if(d.rate){const [k,ti]=d.rate.split('|');const v=num(t.value,NaN);if(!isNaN(v)){S.rates.find(x=>x.k===k).r[ti]=v;save();shell()}return}
+  if(d.xn){cur().extras.find(y=>y.id===d.xn).n=t.value;save();soft();return}
+  if(d.xc){cur().extras.find(y=>y.id===d.xc).c=num(t.value);save();soft();return}
+});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.rc){cur().sc[d.rc]=e.target.checked;save();render()}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.v){view=d.v;render();window.scrollTo(0,0);return}
+  if(d.room){sel=d.room;view='rooms';render();return}
+  if(d.tier){cur().tier=d.tier;save();render();return}
+  if(t.id==='delRoom'){if(S.rooms.length<=1){toast('An estimate needs at least one room');return}const i=S.rooms.indexOf(cur());S.rooms.splice(i,1);sel=S.rooms[Math.max(0,i-1)].id;save();toast('Room removed');render();return}
+  if(t.id==='addRoom'){const r=room('New room',12,10,9,'prem',{light:2});S.rooms.push(r);sel=r.id;view='rooms';save();render();return}
+  if(t.id==='xadd'){cur().extras.push({id:nid(),n:'Custom item',q:1,c:500});save();render();return}
+  if(d.xdel){const r=cur();r.extras=r.extras.filter(y=>y.id!==d.xdel);save();render();return}
+  if(t.id==='saveOpt'){const letter=String.fromCharCode(65+S.options.length%26);S.options.push({id:nid(),name:'Option '+letter+' · saved '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),rooms:clone(S.rooms)});save();toast('Saved as option '+letter);view='options';render();return}
+  if(d.load){S.rooms=clone(S.options.find(o=>o.id===d.load).rooms);S.rooms.forEach(r=>{r.id=nid();r.extras.forEach(x=>x.id=nid())});sel=S.rooms[0].id;S.accepted=null;save();view='rooms';toast('Option loaded into the estimate');render();return}
+  if(d.odel){S.options=S.options.filter(o=>o.id!==d.odel);save();render();return}
+  if(t.id==='resetRates'){S.rates=clone(RATES0);save();toast('Default rates restored');render();return}
+  if(t.id==='unaccept'){S.accepted=null;save();render();return}
+  if(t.id==='reset'){S=seed();sel=S.rooms[0].id;save();view='overview';toast('Demo reset');render();return}
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='acc')return;e.preventDefault();const n=$('#a-name').value.trim();
+  if(n.length<3){$('#a-err').textContent='Type your full name to sign.';return}if(!$('#a-ok').checked){$('#a-err').textContent='Tick the box to agree to the terms.';return}
+  S.accepted={name:n,at:Date.now(),total:totals(S.rooms).total};save();toast('Proposal accepted');render()});
+render();
+}
+</script>

@@ -1,0 +1,15 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-01T09:00:00Z" },
+  "title": "Ninetofine Homepage Mockup",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 4600, "title": "Homepage — Desktop", "expand": "fill", "is_interactive": true }
+  },
+  "order": ["Main.dc.html"],
+  "notes": {
+    "title": { "x": 0, "y": -300, "text": "Ninetofine Studio — Homepage", "kind": "title1", "maxW": 1440 }
+  },
+  "designSystems": []
+}

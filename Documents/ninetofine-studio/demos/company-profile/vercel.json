@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/:path*", "destination": "https://www.ninetofinestudio.com/demos/company-profile/:path*", "permanent": true }
+  ]
+}
