@@ -1,0 +1,13 @@
+@media (prefers-reduced-motion: reduce) {
+  .nf-float,
+  .nf-demo-addon *,
+  .nf-customer-addon *,
+  .nf-owner-panel *,
+  .nf-scene-box *,
+  .nf-scene-scale * {
+    animation: none !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -7,6 +7,10 @@
   css.rel = 'stylesheet';
   css.href = new URL('./demo-addons.css', document.currentScript.src).href;
   document.head.appendChild(css);
+  const motion = document.createElement('link');
+  motion.rel = 'stylesheet';
+  motion.href = new URL('./nf-reduced-motion.css', document.currentScript.src).href;
+  document.head.appendChild(motion);
 
   const map = {
     halden: { name: 'Halden Dental', hash: '#demo/halden-dental', problem: 'Booking by chat eats your whole day.' },
