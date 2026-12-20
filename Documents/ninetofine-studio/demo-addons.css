@@ -83,6 +83,10 @@
   padding: 14px;
   background: #fff;
 }
+@keyframes nfStamp {
+  0% { transform: scale(.2) rotate(-25deg); }
+  100% { transform: scale(1) rotate(0); }
+}
 .nf-demo-data {
   display: inline-block;
   margin-bottom: 8px;
