@@ -83,13 +83,13 @@ button{font-family:inherit}
   </sc-if>
 
   <!-- ===== SALE RIBBON ===== -->
-  <sc-if value="{{ xmas }}" hint-placeholder-val="{{ true }}">
+  <sc-if value="{{ xmas }}" hint-placeholder-val="{{ false }}">
     <a href="#pricing" style="display:block; background:#7A1F2B; color:#F2E4D1; text-align:center; font-size:15px; font-weight:500; letter-spacing:.04em; padding:10px 16px">{{ ribbon }}</a>
   </sc-if>
 
   <!-- ===== HERO ===== -->
   <section style="position:relative; overflow:hidden; background:#1F3B2E">
-    <sc-if value="{{ xmas }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ xmas }}" hint-placeholder-val="{{ false }}">
       <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none">
         <sc-for list="{{ snow }}" as="s" hint-placeholder-count="40">
           <span class="nf-snow" style="position:absolute; top:0; left:{{ s.l }}%; width:{{ s.z }}px; height:{{ s.z }}px; border-radius:50%; background:#F2E4D1; opacity:{{ s.o }}; --dx:{{ s.dx }}px; animation:nf-fall {{ s.dur }}s linear {{ s.delay }}s infinite"></span>
@@ -203,7 +203,7 @@ button{font-family:inherit}
 
   <!-- ===== PRICING ===== -->
   <section id="pricing" style="background:#F2E4D1; color:#1F3B2E; overflow:hidden">
-    <sc-if value="{{ timer.on }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ timer.on }}" hint-placeholder-val="{{ false }}">
       <div role="timer" aria-label="{{ timer.aria }}" style="position:relative; padding:46px 0 30px 0">
         <div aria-hidden="true" style="position:absolute; left:-6%; right:-6%; top:50%; height:70%; background:#8B4E2F; transform:translateY(-46%) rotate(1.8deg)"></div>
         <div style="position:relative; margin:0 -6%; padding:22px 6%; background:#7A1F2B; color:#F2E4D1; transform:rotate(-1.4deg); box-shadow:0 14px 30px rgba(31,59,46,.25)">
@@ -216,7 +216,7 @@ button{font-family:inherit}
                 <span style="display:flex; align-items:baseline; gap:7px"><b style="font-size:clamp(44px,5vw,68px); font-weight:600; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums">{{ u.v }}</b><span style="font-size:14px; font-weight:500; letter-spacing:.14em; opacity:.85">{{ u.l }}</span></span>
               </sc-for>
             </span>
-            <span style="font-size:17px; font-weight:500">Save up to 35% · ends December 25</span>
+            <span style="font-size:17px; font-weight:500">Save up to 35% · ends December 31</span>
           </div>
         </div>
       </div>
@@ -224,7 +224,7 @@ button{font-family:inherit}
     <div style="max-width:1344px; margin:0 auto; padding:{{ pricePad }}">
       <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:32px 48px">
         <div style="flex:1 1 420px; min-width:0">
-          <sc-if value="{{ timer.on }}" hint-placeholder-val="{{ true }}"><span style="display:inline-block; background:#7A1F2B; color:#F2E4D1; border-radius:999px; padding:6px 14px; font-size:14px; font-weight:500; margin-bottom:18px">Christmas discount · until December 25</span></sc-if>
+          <sc-if value="{{ timer.on }}" hint-placeholder-val="{{ false }}"><span style="display:inline-block; background:#7A1F2B; color:#F2E4D1; border-radius:999px; padding:6px 14px; font-size:14px; font-weight:500; margin-bottom:18px">Christmas discount · until December 31</span></sc-if>
           <h2 style="margin:0; font-weight:500; font-size:clamp(38px,4.6vw,64px); line-height:1; letter-spacing:-.02em">Custom builds, clear prices.</h2>
           <p style="margin:16px 0 0 0; max-width:560px; font-size:18px; line-height:1.5; color:#4C5E55">Every project is designed and built for your business. Prices are starting points, confirmed in writing before we begin.</p>
         </div>
@@ -339,8 +339,8 @@ class Component extends DCLogic {
   renderVals(){
     const st=this.state||{};
     const season=(this.props.season??'christmas')==='christmas';
-    /* real deadline: end of Christmas Day, in the visitor's own time */
-    const END=new Date(2026,11,25,23,59,59).getTime();
+    /* real deadline: end of December, in the visitor's own time */
+    const END=new Date(2026,11,31,23,59,59).getTime();
     const left=Math.max(0,END-(st.now||Date.now()));
     const xmas=season&&left>0;
     const p2=n=>String(n).padStart(2,'0');
@@ -349,7 +349,7 @@ class Component extends DCLogic {
     const timer={on:xmas,ended:season&&left<=0,label:lastDay?'LAST DAY · CHRISTMAS PRICES END IN':'CHRISTMAS PRICES END IN',
       units:[[dd,'DAYS'],[hh,'HOURS'],[mm,'MIN'],[ss,'SEC']].map(([v,l],i)=>({v:p2(v),l,bg:i===3||lastDay?'#7A1F2B':'#2E4E3F'})),
       aria:`Christmas prices end in ${dd} days, ${hh} hours and ${mm} minutes`,
-      note:'Ends December 25 at midnight. Book a call before then to lock the price.'};
+      note:'Ends December 31 at midnight. Book a call before then to lock the price.'};
     const ribbon=`Christmas sale · save up to 35% on custom builds · ends in ${dd}d ${p2(hh)}h ${p2(mm)}m · See prices →`;
     const ph=st.ph===undefined?0:st.ph;
     const CR='#F2E4D1',EV='#1F3B2E',CB='#7A1F2B',CN='#8B4E2F';
@@ -399,7 +399,7 @@ class Component extends DCLogic {
     const money=n=>'$'+n.toLocaleString('en-US');
     const prices=P.map(p=>({name:p.name,desc:p.desc,time:p.time,best:!!p.best,sale:xmas,now:money(xmas?p.now:p.was),was:money(p.was),save:money(p.was-p.now),inc:p.inc.map(t=>({t})),
       bg:p.best?EV:'#FBF3E8',fg:p.best?CR:EV,bd:p.best?EV:'#DCC8AE',dot:p.best?CR:(xmas?CB:CN),cta:p.best?CB:EV}));
-    const priceNote=xmas?'Christmas prices apply to projects booked by December 25, 2026. Starting prices; your fixed quote comes after a short call.':'Starting prices. Your fixed quote comes after a short call.';
+    const priceNote=xmas?'Christmas prices apply to projects booked by December 31, 2026. Starting prices; your fixed quote comes after a short call.':'Starting prices. Your fixed quote comes after a short call.';
 
     /* demos inside the glass cells of the 3D logo */
     const B='/_blob/';
