@@ -1,0 +1,13 @@
+@media print {
+  body * { visibility: hidden !important; }
+  #nf-plinth-quote, #nf-plinth-quote * { visibility: visible !important; }
+  #nf-plinth-quote {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #fff;
+    color: #1f1f21;
+  }
+  #nf-plinth-quote button { display: none; }
+}
