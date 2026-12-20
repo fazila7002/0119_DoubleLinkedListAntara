@@ -1,0 +1,99 @@
+:root {
+  --nf-addon-bg: #f2e4d1;
+  --nf-addon-ink: #1f3b2e;
+  --nf-addon-accent: #7a1f2b;
+}
+.nf-demo-addon {
+  position: relative;
+  z-index: 40;
+  box-sizing: border-box;
+  width: min(1280px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: 18px;
+  border: 1.5px solid currentColor;
+  border-radius: 18px;
+  background: rgba(255,255,255,.94);
+  color: var(--nf-addon-ink);
+  font-family: inherit;
+}
+.nf-demo-addon button,
+.nf-demo-addon input,
+.nf-demo-addon select,
+.nf-demo-addon textarea {
+  min-height: 44px;
+}
+.nf-demo-addon :focus-visible {
+  outline: 3px solid #d9b99a;
+  outline-offset: 3px;
+}
+.nf-addon-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.nf-addon-problem {
+  margin: 0;
+  font-weight: 600;
+}
+.nf-view-toggle {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nf-view-toggle button,
+.nf-copy-link {
+  min-height: 44px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nf-view-toggle button[aria-pressed="true"] {
+  background: var(--nf-addon-accent);
+  color: #fff;
+  border-color: var(--nf-addon-accent);
+}
+.nf-owner-panel {
+  display: none;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #fbf3e8;
+  border: 1.5px solid #d9c3a8;
+}
+.nf-owner-panel.is-open {
+  display: block;
+}
+.nf-demo-addon[data-view="owner"] .nf-owner-panel {
+  display: block;
+}
+.nf-owner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.nf-owner-card {
+  border: 1.5px solid #d9c3a8;
+  border-radius: 14px;
+  padding: 14px;
+  background: #fff;
+}
+.nf-demo-data {
+  display: inline-block;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  padding: 3px 9px;
+  background: #f2e4d1;
+  font-size: 12px;
+  font-weight: 700;
+}
+@media (min-width: 1000px) {
+  .nf-demo-addon[data-view="side"] {
+    display: grid;
+  }
+}
